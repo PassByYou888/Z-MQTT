@@ -1,0 +1,52 @@
+# ===========================================================================
+# Z-MQTT demo build script (Pascal Make / pmmake)
+#
+#   pmmake demos\pmmake.pms
+#   pmmake demos\pmmake.pms --build --mode=Release
+#
+# Discovers every Delphi demo (.dpr) under delphi\ and every Lazarus demo
+# (.lpr) under lazarus\, regenerates all .dproj / .lpi project files beside
+# them, and can build them.  Paths in this script are relative to this
+# script's folder; pmmake rewrites them relative to each generated project so
+# the repository stays relocatable.
+#
+# The library lives in ..\src, the Z base dependency closure lives in ..\dep.
+# Lazarus .lpi files embed them as relative search paths.  Delphi .dproj
+# files intentionally stay free of unit search paths (emitpaths = off): the
+# author builds them with the Delphi global library path.
+# ===========================================================================
+
+defaults begin
+  kind        = auto;
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  emitpaths   = off;
+  scan        = off;
+  platforms   = win64;
+end
+
+# Delphi / VCL demos: _110x_...\*.dpr -> .dproj, built with msbuild.
+discover 'delphi' begin
+  depth    = 2;
+  kinds    = dproj;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  unitpath = '..\src', '..\dep', 'delphi\kit';
+  output   = 'bin\delphi';
+  intdir   = '..\..\build\delphi\${project}';
+end
+
+# Lazarus / FPC demos: _110x_...\*.lpr -> .lpi, built with lazbuild.
+discover 'lazarus' begin
+  depth    = 2;
+  kinds    = lpi;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  unitpath = '..\src', '..\dep', 'lazarus\Common';
+  output   = 'bin\lazarus';
+  intdir   = '..\..\build\lazarus\${project}';
+end
