@@ -1,0 +1,30 @@
+# Z-MQTT demo build outputs
+demos/bin/
+demos/build/
+demos/Temp/
+**/Temp/
+**/build/
+
+# CodeBuilder export manifest (machine-local)
+/.scb_manifest
+
+# Compiler intermediate files
+*.ppu
+*.o
+*.or
+*.rst
+*.compiled
+*.dcu
+*.dcp
+*.dsk
+*.identcache
+*.local
+*.stat
+*.exe
+*.dll
+*.dbg
+*.map
+*.rsm
+*.log
+__history/
+__recovery/
