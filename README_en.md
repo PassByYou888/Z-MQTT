@@ -205,9 +205,13 @@ Z-MQTT has **no code dependency** on the following repositories by the same auth
 - **Names and marks**: `Z-MQTT`, `Z.MQTT` and `MQTT` are used only to describe origin or protocol compatibility and do not imply endorsement, sponsorship or certification by OASIS, IBM, Eclipse, EMQX, Mosquitto or any other organization.
 - **No warranty**: provided "as is", without any express or implied warranty; use at your own risk. See [`LICENSE`](LICENSE).
 
-## License
+## Copyright and license
 
-**MIT**, see the root [`LICENSE`](LICENSE). Free to use, copy, modify, merge, publish, distribute, sublicense and sell; keep the copyright and license notice on redistribution.
+The MQTT stack source, demos, packaging and documentation in this repository were written by Lao Zhang (PassByYou888) and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notices together with the third-party attributions below when redistributing.
+
+The Z foundation closure bundled in `dep/` is not entirely original to the author and includes the following third-party or historically attributed components, whose copyrights and licenses remain with their owners: `Z.Delphi.JsonDataObjects.pas` (JsonDataObjects, MIT, Copyright (c) 2015-2016 Andreas Hausladen); `Z.MD5.pas` and its assembly (public work of Peter Sawatzki / Maxim Masiutin, MPL-2.0 or LGPL-3.0-or-later dual license); `Z.Cipher.imp_TBlowfish.inc` (mbed TLS port, Apache-2.0, ARM Limited); `Z.Cipher.imp_TSerpent.inc` (Serpent reference port; no explicit upstream license text is attached, listed as a residual risk); `Z.AES.pas` (historical attribution: EldoS / Alexander Ionov) and `Z.Int128.pas` (historical attribution: eStreamSoftware/delphi-int128). Their original licenses are not replaced by the repository's overall MIT notice; verify and retain the applicable license texts before redistribution.
+
+This project is provided "as is", without patent or title warranties; the MQTT protocol implementation covers public specifications and grants no standard-patent license.
 
 ## About the author
 

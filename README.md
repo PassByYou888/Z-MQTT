@@ -207,9 +207,13 @@ Z-MQTT 与以下同作者仓库**没有代码依赖**，可以各自单独使用
 - **名称与标识**：`Z-MQTT`、`Z.MQTT`、`MQTT` 等名称仅用于说明来源或协议兼容性，不代表 OASIS、IBM、Eclipse、EMQX、Mosquitto 或任何组织的官方认证、赞助或背书。
 - **无担保**：本项目按“现状”提供，不提供任何明示或暗示担保，使用风险由使用者自行承担，详见 [`LICENSE`](LICENSE)。
 
-## 许可证
+## 版权与授权协议
 
-**MIT**，见根目录 [`LICENSE`](LICENSE)。可自由使用、复制、修改、合并、发布、分发、再许可和销售；再分发时保留版权声明与许可声明即可。
+本仓库的 MQTT 协议栈源码、演示、整理与文档由老张（PassByYou888）编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时需保留版权声明与许可声明以及下述第三方归属。
+
+`dep/` 随附的 Z 系公共依赖闭包并非全部为作者独家原创，包含以下第三方组件或历史来源，其版权与许可仍归各自权利人：`Z.Delphi.JsonDataObjects.pas`（JsonDataObjects，MIT，Copyright (c) 2015-2016 Andreas Hausladen）；`Z.MD5.pas` 及汇编（Peter Sawatzki / Maxim Masiutin 的公开工作，MPL-2.0 或 LGPL-3.0-or-later 双许可）；`Z.Cipher.imp_TBlowfish.inc`（mbed TLS 移植，Apache-2.0，ARM Limited）；`Z.Cipher.imp_TSerpent.inc`（Serpent 官方参考实现移植，上游未附明确许可文本，列为残余风险）；`Z.AES.pas`（历史来源注释：EldoS / Alexander Ionov）与 `Z.Int128.pas`（历史来源注释：eStreamSoftware/delphi-int128）。这些组件的原许可不因本仓库整体 MIT 声明而改变；再分发前请核对并保留相应许可文本。
+
+本仓库按“现状”提供，不附带专利或权利无瑕疵担保；MQTT 协议实现仅涉及公开规范，不包含任何标准专利许可。
 
 ## 关于作者
 

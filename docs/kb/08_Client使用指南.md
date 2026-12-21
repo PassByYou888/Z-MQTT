@@ -42,16 +42,15 @@ end;
 
 ## 8.2 状态机
 
-```
-mccIdle ──Connect()──► mccConnecting ──CONNACK(ok)──► mccConnected
-   ▲                        │                            │
-   │                        └──CONNACK(拒绝)/超时──┐      │
-   │                                              ▼      │
-   └────────────────────────────────────── mccDisconnected
-                                                  │
-                                        AutoReconnect=True
-                                                  │
-                                                  └──► mccConnecting（延时后）
+```mermaid
+stateDiagram-v2
+    [*] --> mccIdle
+    mccIdle --> mccConnecting: Connect()
+    mccConnecting --> mccConnected: CONNACK(ok)
+    mccConnecting --> mccDisconnected: CONNACK(拒绝) / 超时
+    mccConnected --> mccDisconnected: 连接断开
+    mccDisconnected --> mccIdle: 关闭 / 释放
+    mccDisconnected --> mccConnecting: AutoReconnect=True（延时后）
 ```
 
 - `Connect` 返回 True 只表示“请求已受理”，**不代表已连上**。
