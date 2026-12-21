@@ -4,7 +4,7 @@
 
 本目录是 Z-MQTT 的 54 个图形界面演示工程：**27 个场景 × Delphi（VCL）与 Lazarus（LCL）两套实现**。每个场景在 `delphi/` 与 `lazarus/` 下各有一个同名子目录，界面、步骤和用途一一对应；公共演示框架分别为 `delphi/kit/MqttDemoKit.pas` 与 `lazarus/Common/`。所有 `.dproj` / `.lpi` 工程文件均由同目录下的 `pmmake.pms` 生成，不含手工修改。
 
-**所有 108 张界面截图都直接显示在仓库首页**：[`../README.md`](../README.md#全部-demo-界面截图)（中文）与 [`../README_en.md`](../README_en.md#all-demo-screenshots)（英文）的“全部 Demo 界面截图 / All demo screenshots”一节，每个 demo 两张（标准 1280×800 与扩展 1440×900）。本文件只做场景导航，不重复嵌图。
+**所有 108 张界面截图都直接显示在仓库首页**：[`../README.md`](../README.md#全部-demo-界面截图)（中文）与 [`../README_en.md`](../README_en.md#all-demo-screenshots)（英文）的“全部 Demo 界面截图 / All demo screenshots”一节，每个 demo 两张（标准 1101–1107 为 1280×800、1108–1127 为 1180×760，扩展 1440×900）。本文件只做场景导航，不重复嵌图。
 
 ## 目录结构
 
@@ -12,8 +12,8 @@
 
 - `demos/pmmake.pms` — 工程生成与批量构建脚本（基于 Z-PasMake 的 pmmake）。
 - `demos/README.md` / `demos/README_en.md` — 本说明（中英）。
-- `demos/screenshots/delphi/` — 54 张 JPG：27 个 demo 的 `_screen.jpg`（1280×800）与 `_screen_large.jpg`（1440×900）。
-- `demos/screenshots/lazarus/` — 54 张 JPG：27 个 demo 的 `_screen.jpg`（1280×800）与 `_screen_small.jpg`（1440×900）。
+- `demos/screenshots/delphi/` — 54 张 JPG：27 个 demo 的 `_screen.jpg`（1280×800 或 1180×760）与 `_screen_large.jpg`（1440×900）。
+- `demos/screenshots/lazarus/` — 54 张 JPG：27 个 demo 的 `_screen.jpg`（1280×800 或 1180×760）与 `_screen_small.jpg`（1440×900）。
 - `demos/delphi/kit/MqttDemoKit.pas` — 公共演示框架（Delphi / VCL）。
 - `demos/delphi/_1101_ ... _1127_/` — 每个场景一个目录：`.dpr`、`.dproj`、`.res`、`Form.pas`、`Form.dfm`。
 - `demos/lazarus/Common/` — 公共演示框架（Lazarus / LCL，2 个文件）。
