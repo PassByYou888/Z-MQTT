@@ -72,7 +72,7 @@ Windows IOCP 在持有 `FLock` 的情况下回调 `OnData/OnConnected/OnDisconne
    - `TMqttBroker.ReactorDisconnected` 里 `FWorkerClients[idx].IndexOf(Ctx)` —— 每 worker 1.25 万项线性扫描。改 `TMqttBrokerClient.Slot` + swap-remove。
    - `FClients` / `FSessions` 是 **sorted `TStringList`** —— `Delete` 每次搬移 10 万个指针（800 KB）。改成已有的 `TMqttStrMap`（开放寻址哈希表），删除 O(1)。**改完速率只从 ~1100/s 提到 ~1400/s，说明它不是主因**——这是个有价值的反证，避免了在错误方向上继续优化。
    - `TMqttReactor.FConns`（Net 层所有 socket 的列表）每关一条做 `IndexOf` + `Delete`。改 `TMqttNetConn.ConnSlot` + swap-remove。这一处影响所有库用户，不只 broker。
-   - **真凶：`TMqttTopicTree.RemoveOwner`**。它每次断连都递归遍历整棵主题树，在 `bench/#` 节点的 **10 万条订阅项**里线性找当前 session，再用 `TList.Delete` 搬移数组。100k × 100k 量级的指针比较 + 40 GB 内存搬移，正好是那 90 s。
+   - **真凶：`TMqttTopicTree.RemoveOwner`**。它每次断连都递归遍历整棵主题树，在 `bench/#` 节点的 **10 万条订阅项**里线性找当前 session，再用 `TList.Delete` 搬移数组。100k × 100k 量级的指针比较 + 大内存搬移，正好是那 90 s。
      改法：树的每个 entry 记住 `Node` + `Slot`（swap-remove），树再维护 `FByOwner: TMqttPtrMap`（Owner → 该 owner 的 entry 列表）。`RemoveOwner` 变成"只处理这个 owner 自己的那几条订阅"，O(k) 而不是 O(全部订阅)。
    **结果：同一台 Linux、同样 10 万连接，断连收尾从 ~90 s 降到 ~5 s（>16000/s）；Windows 从 ~80 s 降到 ≤5 s。**
 
