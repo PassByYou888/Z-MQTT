@@ -2,29 +2,30 @@
 
 > 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md) | 演示工程：[demos/README.md](demos/README.md) | 技术文档：[docs/README.md](docs/README.md) | LLM 索引：[llms.txt](llms.txt)
 
-**Z-MQTT：纯 Pascal、双编译器（Delphi / FPC）的 MQTT 3.1 / 3.1.1 / 5.0 完整实现——客户端与 Broker 同库，同一份源码在 Windows（IOCP）、Linux / Android（epoll）、FreeBSD / macOS（kqueue）上真实验证；Broker 单机实测 10 万连接、10 万扇出（200 万条投递 `dropped=0`）；附带 54 个 Delphi / Lazarus 界面演示工程（27 个场景 × 双框架）与 108 张真实界面截图；MIT。**
+**Z-MQTT：纯 Pascal、双编译器（Delphi / FPC）的 MQTT 3.1 / 3.1.1 / 5.0 客户端与 Broker 同库实现。Broker 单机 100,000 连接在 Windows、Linux、FreeBSD 三个平台全部实测通过——它是实测通过的 10 万连接 MQTT 服务器；同一个 Broker 同时服务 MQTT 3.1、3.1.1、5.0 三种主流协议版本的客户端并互通；同一份源码在 Windows（IOCP）、Linux / Android（epoll）、FreeBSD / macOS（kqueue）上真实验证；附带 54 个 Delphi / Lazarus 界面演示工程（27 个场景 × 双框架）与 108 张真实界面截图；MIT。**
 
-> **作者的话**：Pascal 生态里缺一个不靠外部 DLL、不挑编译器、能直接扛生产级连接数的 MQTT 实现。Z-MQTT 用十个单元把 MQTT 3.1 / 3.1.1 / 5.0 的报文编解码、主题路由、会话与投递语义、四套操作系统网络后端、客户端状态机和多 worker Broker 全部写成纯 Pascal，Delphi 与 FPC 用同一套源码编译。它不是演示级玩具：43 项库级断言在十组「编译器 × 平台」组合上全过，Broker 在三个操作系统上各跑过 10 万连接与 10 万扇出，30 分钟长稳无掉线。MIT 开源，欢迎直接拿去用、改、压、集成。
+> **作者的话**：Pascal 生态里缺一个不靠外部 DLL、不挑编译器、能直接扛生产级连接数的 MQTT 实现。Z-MQTT 用十个单元把 MQTT 3.1 / 3.1.1 / 5.0 的报文编解码、主题路由、会话与投递语义、四套操作系统网络后端、客户端状态机和多 worker Broker 全部写成纯 Pascal，Delphi 与 FPC 用同一套源码编译。它不是演示级玩具：**Broker 单机 10 万连接在 Windows 11、Debian 13.5、FreeBSD 15.1 上全部实测通过**，10 万路扇出 200 万条投递 `dropped=0`，30 分钟长稳无掉线；**同一个 Broker 同时服务 MQTT 3.1、3.1.1、5.0 客户端，3×3 互通矩阵与老新版本混装现场都有实测 demo**；43 项库级断言在十组「编译器 × 平台」组合上全过。MIT 开源，欢迎直接拿去用、改、压、集成。
 
 ## 你现在在哪
 
 第一次打开这个仓库，可以按下面的顺序往下看：
 
 1. **[这个仓库有什么用](#这个仓库有什么用)** — 三分钟了解它包含什么、能做什么、适合谁。
-2. **[协议与能力覆盖](#协议与能力覆盖)** — 客户端、Broker、编解码、会话语义、传输后端分别做到了哪一步。
-3. **[实测规模](#实测规模)** — 10 万连接、10 万扇出、30 分钟长稳与十组编译矩阵的真实数字。
-4. **[仓库结构与使用](#仓库结构与使用)** — 看目录、最小接入代码、pmmake 构建命令。
-5. **[项目状态与边界](#项目状态与边界)** — 本轮做了什么、没做什么、已知缺口清单。
-6. **[全部 Demo 界面截图](#全部-demo-界面截图)** — 108 张真实界面截图全部放在本文末尾（54 个工程 × 标准 / 扩展两档尺寸），读完正文可以直接滑到最后看图。
+2. **[实测规模](#实测规模)** — 为什么说它是实测通过的 10 万连接 MQTT 服务器：三平台 10 万连接、10 万扇出、30 分钟长稳与十组编译矩阵的真实数字。
+3. **协议互通** — 同一个 Broker 如何同时服务 MQTT 3.1 / 3.1.1 / 5.0 客户端并互通。
+4. **[协议与能力覆盖](#协议与能力覆盖)** — 客户端、Broker、编解码、会话语义、传输后端分别做到了哪一步。
+5. **[仓库结构与使用](#仓库结构与使用)** — 看目录、最小接入代码、pmmake 构建命令。
+6. **[项目状态与边界](#项目状态与边界)** — 本轮做了什么、没做什么、已知缺口清单。
+7. **[全部 Demo 界面截图](#全部-demo-界面截图)** — 108 张真实界面截图全部放在本文末尾（54 个工程 × 标准 / 扩展两档尺寸），读完正文可以直接滑到最后看图。
 
 想单独看 demo 清单和构建方法，去 [demos/README.md](demos/README.md)；想读母体技术笔记，去 [docs/README.md](docs/README.md)；想让 AI 代理快速建立索引，把 [llms.txt](llms.txt) 交给它。
 
 ## 这个仓库有什么用
 
+- **10 万连接，实测通过**：Broker 支持多 worker（每 worker 一个 reactor，按连接 round-robin 分片）。Windows 11、Debian 13.5、FreeBSD 15.1 三个平台各实测 **100,000 / 100,000 连接**；Windows 与 Linux 各 **2,000,000 条扇出投递 `dropped=0`**（峰值 389,657 / 548,887 msg/s）；10 万空闲连接 30 分钟长稳 `disconnects=0`。这不是纸面指标，而是同一份源码跑出来的实测记录。
+- **MQTT 3.1 / 3.1.1 / 5.0 兼容互通**：同一个 `TMqttBroker` 同时服务三种主流协议版本的客户端，互相收发无需分服或升级旧设备。14 种报文完整编解码、5.0 属性表与原因码、主题别名、`TMqttText` 跨代码页文本、`+` / `#` 通配符与 `$share` 共享订阅、QoS 0/1/2、保留消息、遗嘱、持久会话与离线队列、包号池。1106 互通矩阵（一个 Broker × 九对 3.1 / 3.1.1 / 5.0 客户端）与 1123 混装现场 demo 均有实测。
 - **客户端 + Broker 同库，一份源码双编译器**：`src/` 只有 10 个单元、约 1.1 万行纯 Pascal。同一个 `Z.MQTT` 库既能内嵌到业务程序里当 Broker（`TMqttBroker`），也能作为客户端连接任意标准 MQTT 服务器（`TMqttClient`）；Delphi 37 与 FPC 3.2.2 / 3.2.3 都能直接编译，不需要外部 DLL 或 C 绑定。
-- **协议覆盖 MQTT 3.1 / 3.1.1 / 5.0**：14 种报文的完整编解码、5.0 属性系统、`TMqttText` 跨代码页文本、主题通配符与 `$share` 共享订阅、QoS 0/1/2、保留消息、遗嘱、持久会话与离线队列、包号池、主题别名。同一 Broker 可同时服务 3.1 / 3.1.1 / 5.0 客户端（1106 互通矩阵、1123 混装现场 demo 实测）。
 - **四套原生网络后端，按平台自动选择**：Windows 用 IOCP，Linux / Android 用 epoll（含 `data` 偏移与事件 stride 的运行时自校准），FreeBSD / macOS 用 kqueue，其余平台回退 poll。没有跨平台抽象层中间件，直接对着系统 API 写。
-- **实测 10 万级连接与扇出**：Broker 支持多 worker（每 worker 一个 reactor，按连接 round-robin 分片），Windows 11、Debian 13.5、FreeBSD 15.1 三个平台各实测 100 000/100 000 连接；Windows 与 Linux 各 2 000 000 条扇出投递 `dropped=0`（峰值 389 657 / 548 887 msg/s）；10 万空闲连接 30 分钟长稳 `disconnects=0`。
 - **保留 Z 体系强依赖风格**：核心只依赖 RTL + `Z.Core`；仓库把所需的 Z 基础库依赖闭包完整放在 `dep/`（83 个文件 = 33 个 `.pas` + 47 个 `.inc` + 2 个 `.obj` + 清洗后的 `Z.Define.inc`），不剥离、不改写依赖架构，单元名保持原来的 `Z.MQTT.*`。
 - **54 个界面 demo 与 108 张真实截图**：27 个场景（协议/引擎演示 7 台、业务收尾 5 台、行业演示台 15 台）各有 Delphi / VCL 与 Lazarus / LCL 两个版本，统一由 `demos/pmmake.pms` 生成工程；每个 demo 有标准 1280×800 与扩展 1440×900 两张截图，全部在 `demos/screenshots/` 并直接展示在本文末尾。
 - **文档齐备、方便二次开发和 AI 接手**：母体知识库 16 篇（`docs/kb/`）加 5 篇冻结工程记录（`docs/doc/`）全部随仓库提供；`llms.txt` 提供面向大语言模型与自动化代理的结构化索引。
@@ -34,24 +35,71 @@
 - 在 Delphi 或 Lazarus / FPC 的桌面软件、服务程序、网关固件或测试工具里内嵌 MQTT Broker，或连接 EMQX / Mosquitto 等标准服务器。
 - 工业物联网、能源、冷链、楼宇、水务、医疗、交通等现场协议采集与指令下发：QoS 1 补传、QoS 2 恰好一次、遗嘱离线、保留状态、`$share` 负载分摊。
 - 需要阅读、裁剪或验证纯 Pascal 的 MQTT 报文编解码、主题树、会话状态机、IOCP / epoll / kqueue 反应堆实现的工程。
+- 需要一台能扛 10 万级连接、又允许直接内嵌进 Pascal 程序的 MQTT 服务器。
 - 作为学习 MQTT 协议细节、多 worker 网络服务架构与 pmmake 多工程构建的参考仓库。
 
 ### 界面截图
 
 108 张真实 demo 界面截图已经统一放在本文末尾的 [全部 Demo 界面截图](#全部-demo-界面截图)。正文只保留说明，不影响阅读；看完功能后直接滑到文末，就能看到每一项能力对应的实际界面。
 
+## 实测规模
+
+> **先看结论：Z-MQTT 的 Broker 不是“设计上支持 10 万连接”，而是在三套操作系统上各跑满 100,000 个真实 TCP 连接并留下数据——它是一个实测通过的 10 万连接 MQTT 服务器。**
+
+以下数字均来自母体工程记录（`docs/kb/09`、`docs/kb/13`、`docs/doc/03`、`docs/doc/05`），是同一份源码的实测结果。
+
+### 10 万连接：三个平台全部实测通过
+
+- **Windows 11**（16 逻辑核 / 16 GB，IOCP，16 workers）：**100,000 / 100,000 连接**，耗时 32.6 s，峰值 RSS 1.48 GB。
+- **Debian 13.5**（8 核 / 8 GB，epoll，8 workers）：**100,000 / 100,000 连接**，耗时 11.8 s（8,457 conn/s），RSS 1.21 GB。
+- **FreeBSD 15.1**（8 核 / 8 GB，kqueue，8 workers）：**100,000 / 100,000 连接**，RSS 1.24 GB。
+
+### 10 万路扇出、断线风暴与长稳
+
+- **10 万路扇出**：Windows 2,000,000 条送达，峰值 **389,657 msg/s**；Linux 2,000,000 条送达，峰值 **548,887 msg/s**；两边均 `dropped=0`。
+- **10 万断线风暴**：进程被杀后 **≤5 s** 清空全部 10 万连接（三平台一致）。
+- **30 分钟长稳**：Windows 上 10 万条空闲连接连续 30 分钟，180 次打点全部 `alive=100000 disconnects=0`；RSS 1.02–1.41 GB 无增长趋势，累计 CPU 64 s。
+
+### 库级自检与界面 demo 自检
+
+- **库级自检**：43 项断言；十组「编译器 × 目标」全部 **43/43** 通过——Delphi 37 Win64 / Win32、FPC 3.2.2 Win64 / Win32、Linux x86_64、Debian 13.5、FreeBSD 15.1、macOS 10.13.6、Debian aarch64、Loongnix loongarch64。
+- **界面 demo 自检**：业务五台（1108–1112）`selftest` 各 8/8；行业十五台（1113–1127）`-selftest` 各 8/8（3.1.1 与 5.0 各四步，共 120 项断言）；`-click` 真实点击路径各 8/8。
+
+### 传输后端对照（1 万连接，Windows）
+
+- **IOCP**：4,924 conn/s、22,831 msg/s、PING 344 ms。
+- **旧 WSAPoll**：2,601 conn/s、15,601 msg/s、PING 703 ms。
+
+## 协议互通：3.1 / 3.1.1 / 5.0 同 Broker 同时服务
+
+Z-MQTT 的一个 Broker 可以同时接受 MQTT 3.1、3.1.1、5.0 三种主流协议版本的客户端连接，并在它们之间直接收发互通——不需要按版本拆成多个服务，也不要求旧设备升级。
+
+```mermaid
+flowchart LR
+    C31["MQTT 3.1 客户端"] --> B["Z-MQTT Broker<br/>TMqttBroker · 同一监听端口"]
+    C311["MQTT 3.1.1 客户端"] --> B
+    C50["MQTT 5.0 客户端"] --> B
+    B --> R["通配符 / $share 共享订阅<br/>QoS 0 / 1 / 2 · 保留消息 · 遗嘱"]
+    B --> X["跨版本消息互通<br/>1106 互通矩阵 · 1123 混装现场"]
+```
+
+- **同一监听端口、三种协议版本并存**：14 种报文完整编解码，5.0 属性表、原因码、主题别名完整支持；3.1 / 3.1.1 老客户端与 5.0 新客户端连进同一个 `TMqttBroker`。
+- **3×3 互通矩阵有现成 demo**：`_1106_MqttMatrixDemo` 用一个 Broker 对九对 3.1 / 3.1.1 / 5.0 客户端做 3×3 收发矩阵，逐格显示收发结果。
+- **老新版本混装有现场 demo**：`_1123_AirDemo` 让 3.1.1 老站点与 5.0 新面板混装在同一 Broker 上，中文主题双向收发、retain 与 20 帧零丢失。
+- **双协议全功能套件**：`_1105_MqttSuiteDemo` 对 3.1.1 与 5.0 各跑一遍 QoS 0/1/2、通配符、保留、遗嘱、离线队列与共享订阅。
+- **跨版本通用能力**：`$share/<group>/<filter>` 共享订阅在 3.1.1 下同样生效；中文主题、emoji 与跨 CP936 字节往返对所有版本一致。
+- **口径说明**：以上互通实测覆盖本库客户端之间的 3.1 / 3.1.1 / 5.0 组合；仓库没有与第三方服务器（如 EMQX、Mosquitto）做互操作实测，客户端按标准协议连接它们属于常规使用场景。
+
 ## 协议与能力覆盖
 
-| 能力 | 实现情况 | 主要单元 |
-| --- | --- | --- |
-| MQTT 3.1 / 3.1.1 / 5.0 报文 | 14 种报文完整编解码；5.0 属性表、原因码、主题别名；分片、粘包、超限与恶意帧防护 | `Z.MQTT.Packet`、`Z.MQTT.Buffer` |
-| 客户端 `TMqttClient` | 连接 / 断线重连 / 自动重订阅（`ResubscribeOnReconnect` 默认开）、订阅 / 取消订阅、QoS 0/1/2 发布、遗嘱、保活；回调在 reactor 线程触发 | `Z.MQTT.Client` |
-| Broker `TMqttBroker` | 多 worker 分片（`WorkerCount` 启动前设置）、同 ClientID 接管、订阅树 / 保留树、共享订阅 `$share`、离线队列（上限 1000）、`OnAuthenticate` 鉴权钩子、生命周期事件 | `Z.MQTT.Broker` |
-| 主题与路由 | 主题校验、`+` / `#` 通配符、`$share/<group>/<filter>`、订阅树 O(1) 摘除、保留消息树 | `Z.MQTT.Topic` |
-| 会话与投递语义 | 订阅表、in / out inflight、包号池（8 KB 位图 / 会话）、离线队列、QoS 1/2 状态机、遗嘱、保留消息 | `Z.MQTT.Session` |
-| 传输层 | IOCP（Windows）、epoll（Linux / Android）、kqueue（FreeBSD / macOS）、poll 回退；`TMqttReactor` 跨线程 `PostJob` | `Z.MQTT.Net` |
-| 文本与编码 | `TMqttText` 统一承载 UTF-8 字节；中文主题、emoji、跨 CP936 代码页字节级往返；FPC 侧库内自动 `cwstring` | `Z.MQTT.Types` |
-| 基础容器 | 开放寻址哈希表（string→ptr、ptr→ptr） | `Z.MQTT.Collections` |
+- **MQTT 3.1 / 3.1.1 / 5.0 报文**（`Z.MQTT.Packet`、`Z.MQTT.Buffer`）：14 种报文完整编解码；5.0 属性表、原因码、主题别名；分片、粘包、超限与恶意帧防护。
+- **客户端 `TMqttClient`**（`Z.MQTT.Client`）：连接 / 断线重连 / 自动重订阅（`ResubscribeOnReconnect` 默认开）、订阅 / 取消订阅、QoS 0/1/2 发布、遗嘱、保活；回调在 reactor 线程触发。
+- **Broker `TMqttBroker`**（`Z.MQTT.Broker`）：多 worker 分片（`WorkerCount` 启动前设置）、同 ClientID 接管、订阅树 / 保留树、共享订阅 `$share`、离线队列（上限 1000）、`OnAuthenticate` 鉴权钩子、生命周期事件。
+- **主题与路由**（`Z.MQTT.Topic`）：主题校验、`+` / `#` 通配符、`$share/<group>/<filter>`、订阅树 O(1) 摘除、保留消息树。
+- **会话与投递语义**（`Z.MQTT.Session`）：订阅表、in / out inflight、包号池（8 KB 位图 / 会话）、离线队列、QoS 1/2 状态机、遗嘱、保留消息。
+- **传输层**（`Z.MQTT.Net`）：IOCP（Windows）、epoll（Linux / Android）、kqueue（FreeBSD / macOS）、poll 回退；`TMqttReactor` 跨线程 `PostJob`。
+- **文本与编码**（`Z.MQTT.Types`）：`TMqttText` 统一承载 UTF-8 字节；中文主题、emoji、跨 CP936 代码页字节级往返；FPC 侧库内自动 `cwstring`。
+- **基础容器**（`Z.MQTT.Collections`）：开放寻址哈希表（string→ptr、ptr→ptr）。
 
 三条最容易记错的语义（完整版见 `docs/Z.MQTT.md` 与 `docs/kb/`）：
 
@@ -59,39 +107,25 @@
 - `Options.Will` 只在 `Connect` 之前设置才有效。
 - 5.0 保会话要 `CleanStart=False` **且** `SessionExpiryInterval>0`；3.1.1 只看 `CleanSession`。
 
-## 实测规模
-
-以下数字均来自母体工程记录（`docs/kb/09`、`docs/kb/13`、`docs/doc/03`、`docs/doc/05`），是同一份源码的实测结果：
-
-| 项 | 结果 |
-| --- | --- |
-| 库级自检 | 43 项断言；十组「编译器 × 目标」全部 **43/43**（Delphi 37 Win64 / Win32、FPC 3.2.2 Win64 / Win32、Linux x86_64、Debian 13.5、FreeBSD 15.1、macOS 10.13.6、Debian aarch64、Loongnix loongarch64） |
-| 界面 demo 自检 | 业务五台（1108–1112）`selftest` 各 8/8；行业十五台（1113–1127）`-selftest` 各 8/8（3.1.1 与 5.0 各四步，共 120 项断言）；`-click` 真实点击路径各 8/8 |
-| 10 万连接 | Windows 11（16 逻辑核 / 16 GB，IOCP，16 workers）100000/100000，32.6 s，峰值 RSS 1.48 GB；Debian 13.5（8 核 / 8 GB，epoll，8 workers）100000/100000，11.8 s（8457 conn/s），RSS 1.21 GB；FreeBSD 15.1（8 核 / 8 GB，kqueue，8 workers）100000/100000，RSS 1.24 GB |
-| 10 万扇出 | Windows：2 000 000 条送达，峰值 389 657 msg/s；Linux：2 000 000 条送达，峰值 548 887 msg/s；`dropped=0` |
-| 10 万断线风暴 | 进程被杀后 ≤5 s 清空 10 万连接（三平台） |
-| 长稳 | Windows 10 万空闲连接 30 分钟：180 次打点全部 `alive=100000 disconnects=0`，RSS 1.02–1.41 GB 无增长趋势，累计 CPU 64 s |
-| 传输后端对照（1 万连接，Windows） | IOCP 4 924 conn/s、22 831 msg/s、PING 344 ms；旧 WSAPoll 2 601 conn/s、15 601 msg/s、PING 703 ms |
-
 ## 仓库结构与使用
 
-```text
-src/                             库本体（10 个 .pas，约 1.1 万行，Z.MQTT.* 命名空间）
-dep/                             Z 基础库依赖闭包（83 个文件：33 .pas + 47 .inc + 2 .obj + Z.Define.inc）
-demos/                           54 个界面 demo（27 场景 × Delphi / Lazarus）与构建脚本
-  pmmake.pms                     生成 / 重构全部 27 个 .dproj 与 27 个 .lpi 并构建
-  README.md / README_en.md       demo 清单、构建说明与验证记录
-  screenshots/                   108 张 JPG 界面截图（delphi/ 与 lazarus/ 各 54 张，质量 50）
-  delphi/_1101_ ... _1127_/      27 个 Delphi / VCL 工程 + kit/MqttDemoKit.pas 公共框架
-  lazarus/_1101_ ... _1127_/     27 个 Lazarus / LCL 工程 + Common/MqttDemoKit.pas 公共框架
-docs/                            文档索引与母体技术笔记（kb 16 篇 + doc 5 篇 + Z.MQTT.md 入口）
-  README.md / README_en.md       文档索引（中英）
-README.md                        中文总览（本文件）
-README_en.md                     英文总览
-source-data/                     本次工具链的原始数据源（CodeBuilder 配置与说明）
-llms.txt                         面向 LLM / 自动化代理的结构化仓库索引
-LICENSE                          MIT 许可证
-```
+目录按路径平铺列出：
+
+- `src/` — 库本体（10 个 `.pas`，约 1.1 万行，`Z.MQTT.*` 命名空间）。
+- `dep/` — Z 基础库依赖闭包（83 个文件：33 `.pas` + 47 `.inc` + 2 `.obj` + `Z.Define.inc`）。
+- `demos/` — 54 个界面 demo（27 场景 × Delphi / Lazarus）与构建脚本。
+  - `demos/pmmake.pms` — 生成 / 重构全部 27 个 `.dproj` 与 27 个 `.lpi` 并构建。
+  - `demos/README.md` / `demos/README_en.md` — demo 清单、构建说明与验证记录。
+  - `demos/screenshots/` — 108 张 JPG 界面截图（`delphi/` 与 `lazarus/` 各 54 张，质量 50）。
+  - `demos/delphi/_1101_ ... _1127_/` — 27 个 Delphi / VCL 工程 + `kit/MqttDemoKit.pas` 公共框架。
+  - `demos/lazarus/_1101_ ... _1127_/` — 27 个 Lazarus / LCL 工程 + `Common/MqttDemoKit.pas` 公共框架。
+- `docs/` — 文档索引与母体技术笔记（`kb` 16 篇 + `doc` 5 篇 + `Z.MQTT.md` 入口）。
+  - `docs/README.md` / `docs/README_en.md` — 文档索引（中英）。
+- `README.md` — 中文总览（本文件）。
+- `README_en.md` — 英文总览。
+- `source-data/` — 本次工具链的原始数据源（CodeBuilder 配置与说明）。
+- `llms.txt` — 面向 LLM / 自动化代理的结构化仓库索引。
+- `LICENSE` — MIT 许可证。
 
 **最小使用方式**：把 `src/` 和 `dep/` 加入工程搜索路径（Lazarus 的 `OtherUnitFiles`，或 Delphi 全局 Library path / `DCC_UnitSearchPath`），然后按需引用单元：
 
@@ -152,13 +186,13 @@ Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`、`dep/` 与 `laz
   6. `TMqttClient.Publish` 发送失败时仍返回包号，返回值不能用来判断送达；客户端 `Publish` 没有 5.0 属性参数（`ResponseTopic` / `CorrelationData` 需用“回复主题 + 关联 id”约定，见 1121 demo）。
   7. FPC 侧回调的原生 `string` 是 CP936，装不下 emoji（payload 与库内 `TMqttText` 不受影响）。
   8. 未验证：iOS 打包运行、Android 真机（`.so` 能出、模拟器上跑过功能）、Linux ARMv7 的 10 万连接（仅 1000 连接实测）、macOS 10 万连接。
-- **跨平台与依赖边界**：已完成实测的目标见上表；`docs/kb/10_构建与移植.md` 记录了十组编译命令行与五个移植陷阱。
+- **跨平台与依赖边界**：已完成实测的目标见上文「实测规模」；`docs/kb/10_构建与移植.md` 记录了十组编译命令行与五个移植陷阱。
 
 ## 相关项目：Z 系 Pascal 组件
 
 Z-MQTT 与以下同作者仓库**没有代码依赖**，可以各自单独使用，只是在技术与工具链上同属 Z 系 Pascal 体系：
 
-- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)**（本仓库）—— 纯 Pascal MQTT 3.1 / 3.1.1 / 5.0 客户端与 Broker，10 万级连接实测。
+- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)**（本仓库）—— 纯 Pascal MQTT 3.1 / 3.1.1 / 5.0 客户端与 Broker，单机 10 万连接实测通过。
 - **[zCore](https://github.com/PassByYou888/zCore)** —— Z 系基础库（本仓库 `dep/` 已随附所需闭包，无需单独安装）。
 - **[Z-PasMake](https://github.com/PassByYou888/Z-PasMake)** —— `pmmake`：脚本驱动的 Lazarus / FPC `.lpi` 与 Delphi `.dproj` 工程生成与构建驱动，本仓库 `demos/pmmake.pms` 即使用它。
 - **[Z-H264](https://github.com/PassByYou888/Z-H264)** —— 纯 Pascal H.264 编解码库，同属 Z 系独立组件仓库。
@@ -181,7 +215,7 @@ Z-MQTT 与以下同作者仓库**没有代码依赖**，可以各自单独使用
 
 **老张（GitHub：PassByYou888）**
 
-Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区补上一套不依赖外部 DLL、Delphi 与 FPC 都能编译、真正扛得住 10 万级连接的纯 Pascal MQTT 客户端与 Broker。
+Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区补上一套不依赖外部 DLL、Delphi 与 FPC 都能编译、真正扛得住 10 万级连接、而且多版本协议客户端能混在一个 Broker 上互通的纯 Pascal MQTT 客户端与 Broker。
 
 欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
 
