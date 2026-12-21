@@ -2,27 +2,28 @@
 
 > English version: [README_en.md](README_en.md) | 中文版: [README.md](README.md) | Demos: [demos/README_en.md](demos/README_en.md) | Documentation: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
 
-**Z-MQTT: a pure-Pascal, dual-compiler (Delphi / FPC) implementation of MQTT 3.1 / 3.1.1 / 5.0 — client and broker in one library, one source tree verified on Windows (IOCP), Linux / Android (epoll) and FreeBSD / macOS (kqueue); the broker has been measured with 100,000 connections and 100,000-way fan-out on a single machine (2,000,000 deliveries, `dropped=0`); ships with 54 Delphi / Lazarus GUI demo projects (27 scenarios × 2 frameworks) and 108 real UI screenshots; MIT.**
+**Z-MQTT: a pure-Pascal, dual-compiler (Delphi / FPC) library that implements MQTT 3.1 / 3.1.1 / 5.0 with the client and broker in one place. The broker has been measured with 100,000 live connections on a single machine on three platforms — it is a 100k-connection MQTT server verified by real runs; one broker serves MQTT 3.1, 3.1.1 and 5.0 clients at the same time and lets them interoperate; one source tree is verified on Windows (IOCP), Linux / Android (epoll) and FreeBSD / macOS (kqueue); ships with 54 Delphi / Lazarus GUI demo projects (27 scenarios × 2 frameworks) and 108 real UI screenshots; MIT.**
 
-> **A word from the author**: the Pascal ecosystem lacks an MQTT implementation that needs no external DLL, is not tied to one compiler, and can carry production-grade connection counts. Z-MQTT uses ten units to write the MQTT 3.1 / 3.1.1 / 5.0 packet codec, topic routing, session and delivery semantics, four native OS networking backends, the client state machine and the multi-worker broker in pure Pascal; Delphi and FPC compile the very same source. It is not a toy: 43 library-level assertions pass on ten compiler × platform targets, the broker ran 100,000 connections and 100,000-way fan-out on three operating systems, and a 30-minute soak kept every connection alive. MIT licensed — use it, modify it, stress it, integrate it.
+> **A word from the author**: the Pascal ecosystem lacks an MQTT implementation that needs no external DLL, is not tied to one compiler, and can carry production-grade connection counts. Z-MQTT uses ten units to write the MQTT 3.1 / 3.1.1 / 5.0 packet codec, topic routing, session and delivery semantics, four native OS networking backends, the client state machine and the multi-worker broker in pure Pascal; Delphi and FPC compile the very same source. It is not a toy: **the broker carried 100,000 connections on each of Windows 11, Debian 13.5 and FreeBSD 15.1**, 100,000-way fan-out delivered 2,000,000 messages with `dropped=0`, and a 30-minute soak kept every connection alive; **one broker serves MQTT 3.1, 3.1.1 and 5.0 clients simultaneously, with measured demos for the 3×3 interop matrix and a mixed old/new deployment**; 43 library-level assertions pass on ten compiler × platform targets. MIT licensed — use it, modify it, stress it, integrate it.
 
 ## Where to start
 
 1. **[What this repository gives you](#what-this-repository-gives-you)** — what is inside, what it does, who it is for.
-2. **[Protocol and capability coverage](#protocol-and-capability-coverage)** — client, broker, codec, session semantics and transport backends.
-3. **[Measured scale](#measured-scale)** — the real numbers: 100k connections, 100k fan-out, 30-minute soak, ten-target compile matrix.
-4. **[Repository layout and usage](#repository-layout-and-usage)** — directory map, minimal code, pmmake build commands.
-5. **[Project status and boundaries](#project-status-and-boundaries)** — what was done in this round, what was not, and the honest gap list.
-6. **[All demo screenshots](#all-demo-screenshots)** — all 108 real UI screenshots are placed at the very end of this file (54 projects × standard / extended size).
+2. **[Measured scale](#measured-scale)** — why this is a verified 100k-connection MQTT server: 100k connections on three platforms, 100k fan-out, a 30-minute soak and the ten-target compile matrix.
+3. **Protocol interoperability** — how one broker serves MQTT 3.1 / 3.1.1 / 5.0 clients at the same time.
+4. **[Protocol and capability coverage](#protocol-and-capability-coverage)** — client, broker, codec, session semantics and transport backends.
+5. **[Repository layout and usage](#repository-layout-and-usage)** — directory map, minimal code, pmmake build commands.
+6. **[Project status and boundaries](#project-status-and-boundaries)** — what was done in this round, what was not, and the honest gap list.
+7. **[All demo screenshots](#all-demo-screenshots)** — all 108 real UI screenshots are placed at the very end of this file (54 projects × standard / extended size).
 
 For the demo list and build steps see [demos/README_en.md](demos/README_en.md); for the original technical notes see [docs/README_en.md](docs/README_en.md); give [llms.txt](llms.txt) to an AI agent for a structured index.
 
 ## What this repository gives you
 
+- **100,000 connections, verified by measurement**: the broker runs multiple workers (one reactor per worker, connections sharded round-robin). Windows 11, Debian 13.5 and FreeBSD 15.1 each measured **100,000 / 100,000 connections**; Windows and Linux each delivered **2,000,000 fan-out messages with `dropped=0`** (peaks 389,657 / 548,887 msg/s); 100,000 idle connections stayed up for 30 minutes with `disconnects=0`. These are not paper figures — they are real runs of the same source tree.
+- **MQTT 3.1 / 3.1.1 / 5.0, compatible and interoperable**: one `TMqttBroker` serves clients on all three mainstream protocol versions at once and routes messages between them — no per-version servers, no forced device upgrades. Full codec for 14 packet types, the MQTT 5.0 property system and reason codes, topic aliases, `TMqttText` cross-codepage text, `+` / `#` wildcards and `$share` shared subscriptions, QoS 0/1/2, retained messages, wills, persistent sessions and offline queues, packet-id pool. Both the 1106 interop matrix (one broker × nine pairs of 3.1 / 3.1.1 / 5.0 clients) and the 1123 mixed-version demo are measured.
 - **Client and broker in one library, one source for two compilers**: `src/` is only 10 units, about 11k lines of pure Pascal. The same `Z.MQTT` library embeds a broker in your application (`TMqttBroker`) or acts as a client against any standards-compliant MQTT server (`TMqttClient`). Delphi 37 and FPC 3.2.2 / 3.2.3 compile it directly — no DLLs, no C bindings.
-- **MQTT 3.1 / 3.1.1 / 5.0**: full codec for 14 packet types, the MQTT 5.0 property system, `TMqttText` cross-codepage text, topic wildcards and `$share` shared subscriptions, QoS 0/1/2, retained messages, wills, persistent sessions and offline queues, packet-id pool and topic aliases. One broker serves 3.1 / 3.1.1 / 5.0 clients at the same time (proved by the 1106 interop matrix and the 1123 mixed-version demo).
 - **Four native transport backends selected automatically**: IOCP on Windows, epoll on Linux / Android (with runtime self-calibration of the event `data` offset and stride), kqueue on FreeBSD / macOS, poll as fallback. No middleware abstraction layer — the code talks to the OS APIs directly.
-- **Measured 100k-class connections and fan-out**: the broker runs multiple workers (one reactor per worker, connections sharded round-robin). 100,000/100,000 connections on Windows 11, Debian 13.5 and FreeBSD 15.1; 2,000,000 fan-out deliveries on both Windows and Linux with `dropped=0` (peaks 389,657 / 548,887 msg/s); 100,000 idle connections for 30 minutes with `disconnects=0`.
 - **Z-framework strong dependencies preserved**: the core depends only on the RTL + `Z.Core`. The repository bundles the required Z base-library closure in `dep/` (83 files = 33 `.pas` + 47 `.inc` + 2 `.obj` + the cleaned `Z.Define.inc`); no dependency stripping or namespace renaming — unit names stay `Z.MQTT.*`.
 - **54 GUI demos and 108 real screenshots**: 27 scenarios (7 protocol/engine demos, 5 business demos, 15 industry demos), each ported to Delphi / VCL and Lazarus / LCL, all project files generated by `demos/pmmake.pms`. Every demo has a standard 1280×800 and an extended 1440×900 screenshot in `demos/screenshots/`, all embedded at the end of this file.
 - **Documented and AI-friendly**: 16 knowledge-base chapters (`docs/kb/`) plus 5 frozen engineering records (`docs/doc/`) ship with the repository; `llms.txt` provides a structured index for LLMs and automation agents.
@@ -32,24 +33,71 @@ For the demo list and build steps see [demos/README_en.md](demos/README_en.md); 
 - Embed an MQTT broker in — or connect to EMQX / Mosquitto from — Delphi or Lazarus / FPC desktop tools, services, gateway firmware and test rigs.
 - Industrial IoT, energy, cold chain, building, water, healthcare and transport telemetry and command dispatch: QoS 1 replay, QoS 2 exactly-once flows, will offline indication, retained state, `$share` load sharing.
 - Reading, trimming or verifying a pure-Pascal MQTT codec, topic tree, session state machine and IOCP / epoll / kqueue reactor implementation.
+- Running an MQTT server that has to carry 100k-class connections and can still be embedded directly into a Pascal program.
 - A reference repository for MQTT internals, multi-worker network service architecture and pmmake multi-project builds.
 
 ### Screenshots
 
 All 108 real demo screenshots live at the end of this file in [All demo screenshots](#all-demo-screenshots). The body text stays clean; scroll to the bottom after reading to see the actual UI behind every capability.
 
+## Measured scale
+
+> **Bottom line first: the Z-MQTT broker is not "designed for 100,000 connections" — it carried 100,000 real TCP connections on each of three operating systems and recorded the numbers. It is a 100,000-connection MQTT server verified by measurement.**
+
+All numbers come from the original engineering records (`docs/kb/09`, `docs/kb/13`, `docs/doc/03`, `docs/doc/05`) and were measured on the same source tree:
+
+### 100,000 connections: verified on all three platforms
+
+- **Windows 11** (16 logical cores / 16 GB, IOCP, 16 workers): **100,000 / 100,000 connections** in 32.6 s, peak RSS 1.48 GB.
+- **Debian 13.5** (8 cores / 8 GB, epoll, 8 workers): **100,000 / 100,000 connections** in 11.8 s (8,457 conn/s), RSS 1.21 GB.
+- **FreeBSD 15.1** (8 cores / 8 GB, kqueue, 8 workers): **100,000 / 100,000 connections**, RSS 1.24 GB.
+
+### 100k fan-out, disconnect storm and soak
+
+- **100k fan-out**: Windows delivered 2,000,000 messages, peak **389,657 msg/s**; Linux delivered 2,000,000 messages, peak **548,887 msg/s**; both with `dropped=0`.
+- **100k disconnect storm**: after the process is killed, all 100,000 connections are cleared in **≤5 s** (same on all three platforms).
+- **30-minute soak**: 100,000 idle connections on Windows for 30 minutes — 180 samples all `alive=100000 disconnects=0`; RSS 1.02–1.41 GB with no growth trend, 64 s cumulative CPU.
+
+### Library and GUI demo self-tests
+
+- **Library self-test**: 43 assertions; all ten compiler × target combinations pass **43/43** — Delphi 37 Win64 / Win32, FPC 3.2.2 Win64 / Win32, Linux x86_64, Debian 13.5, FreeBSD 15.1, macOS 10.13.6, Debian aarch64, Loongnix loongarch64.
+- **GUI demo self-tests**: five business demos (1108–1112) `selftest` 8/8 each; fifteen industry demos (1113–1127) `-selftest` 8/8 each (four steps for 3.1.1 and four for 5.0, 120 assertions in total); `-click` button path 8/8 each.
+
+### Transport backend comparison (10k connections, Windows)
+
+- **IOCP**: 4,924 conn/s, 22,831 msg/s, PING 344 ms.
+- **Old WSAPoll**: 2,601 conn/s, 15,601 msg/s, PING 703 ms.
+
+## Protocol interoperability: 3.1 / 3.1.1 / 5.0 on one broker
+
+One Z-MQTT broker accepts MQTT 3.1, 3.1.1 and 5.0 clients at the same time and passes messages between them directly — no separate servers per version, and no need to upgrade legacy devices.
+
+```mermaid
+flowchart LR
+    C31["MQTT 3.1 client"] --> B["Z-MQTT Broker<br/>TMqttBroker · one listener"]
+    C311["MQTT 3.1.1 client"] --> B
+    C50["MQTT 5.0 client"] --> B
+    B --> R["Wildcards / $share shared subscriptions<br/>QoS 0 / 1 / 2 · retained messages · wills"]
+    B --> X["Cross-version messaging<br/>1106 interop matrix · 1123 mixed deployment"]
+```
+
+- **One listener, three protocol versions side by side**: complete codec for 14 packet types with the 5.0 property table, reason codes and topic aliases; legacy 3.1 / 3.1.1 clients and new 5.0 clients connect to the same `TMqttBroker`.
+- **A ready-made 3×3 interop matrix demo**: `_1106_MqttMatrixDemo` runs one broker against nine pairs of 3.1 / 3.1.1 / 5.0 clients and shows the send/receive result in every cell.
+- **A mixed-version live demo**: `_1123_AirDemo` runs a legacy 3.1.1 site and a new 5.0 panel on the same broker, with Chinese topics in both directions, retained messages and 20 frames with zero loss.
+- **A dual-version full-feature suite**: `_1105_MqttSuiteDemo` exercises QoS 0/1/2, wildcards, retained messages, wills, offline queues and shared subscriptions on both 3.1.1 and 5.0.
+- **Capabilities shared across versions**: `$share/<group>/<filter>` shared subscriptions work under 3.1.1 as well; Chinese topics, emoji and byte-exact CP936 round trips behave the same on every version.
+- **Scope note**: the interoperability runs above cover 3.1 / 3.1.1 / 5.0 combinations among clients of this library; the repository has no measured interoperability runs against third-party servers (such as EMQX or Mosquitto) — connecting to them as a standards-compliant client is a normal usage scenario.
+
 ## Protocol and capability coverage
 
-| Area | Status | Main units |
-| --- | --- | --- |
-| MQTT 3.1 / 3.1.1 / 5.0 packets | Complete codec for 14 packet types; 5.0 property table, reason codes, topic aliases; protection against fragmentation, coalesced frames, overlong fields and malformed frames | `Z.MQTT.Packet`, `Z.MQTT.Buffer` |
-| Client `TMqttClient` | Connect / reconnect / resubscribe on reconnect (`ResubscribeOnReconnect` on by default), subscribe / unsubscribe, QoS 0/1/2 publish, will, keep-alive; callbacks fire on the reactor thread | `Z.MQTT.Client` |
-| Broker `TMqttBroker` | Multi-worker sharding (`WorkerCount` set before start), same-ClientID takeover, subscription tree / retained tree, `$share` shared subscriptions, offline queue (limit 1000), `OnAuthenticate` hook, lifecycle events | `Z.MQTT.Broker` |
-| Topics and routing | Topic validation, `+` / `#` wildcards, `$share/<group>/<filter>`, O(1) removal from the subscription tree, retained-message tree | `Z.MQTT.Topic` |
-| Sessions and delivery semantics | Subscription table, in / out inflight, packet-id pool (8 KB bitmap per session), offline queue, QoS 1/2 state machines, wills, retained messages | `Z.MQTT.Session` |
-| Transport | IOCP (Windows), epoll (Linux / Android), kqueue (FreeBSD / macOS), poll fallback; `TMqttReactor` cross-thread `PostJob` | `Z.MQTT.Net` |
-| Text and encoding | `TMqttText` carries UTF-8 bytes; Chinese topics, emoji and byte-exact round trips across CP936; the library uses `cwstring` automatically on FPC | `Z.MQTT.Types` |
-| Base containers | Open-addressing hash maps (string→ptr, ptr→ptr) | `Z.MQTT.Collections` |
+- **MQTT 3.1 / 3.1.1 / 5.0 packets** (`Z.MQTT.Packet`, `Z.MQTT.Buffer`): complete codec for 14 packet types; 5.0 property table, reason codes, topic aliases; protection against fragmentation, coalesced frames, overlong fields and malformed frames.
+- **Client `TMqttClient`** (`Z.MQTT.Client`): connect / reconnect / resubscribe on reconnect (`ResubscribeOnReconnect` on by default), subscribe / unsubscribe, QoS 0/1/2 publish, will, keep-alive; callbacks fire on the reactor thread.
+- **Broker `TMqttBroker`** (`Z.MQTT.Broker`): multi-worker sharding (`WorkerCount` set before start), same-ClientID takeover, subscription tree / retained tree, `$share` shared subscriptions, offline queue (limit 1000), `OnAuthenticate` hook, lifecycle events.
+- **Topics and routing** (`Z.MQTT.Topic`): topic validation, `+` / `#` wildcards, `$share/<group>/<filter>`, O(1) removal from the subscription tree, retained-message tree.
+- **Sessions and delivery semantics** (`Z.MQTT.Session`): subscription table, in / out inflight, packet-id pool (8 KB bitmap per session), offline queue, QoS 1/2 state machines, wills, retained messages.
+- **Transport** (`Z.MQTT.Net`): IOCP (Windows), epoll (Linux / Android), kqueue (FreeBSD / macOS), poll fallback; `TMqttReactor` cross-thread `PostJob`.
+- **Text and encoding** (`Z.MQTT.Types`): `TMqttText` carries UTF-8 bytes; Chinese topics, emoji and byte-exact round trips across CP936; the library uses `cwstring` automatically on FPC.
+- **Base containers** (`Z.MQTT.Collections`): open-addressing hash maps (string→ptr, ptr→ptr).
 
 Three semantics that are easiest to get wrong (full details in `docs/Z.MQTT.md` and `docs/kb/`):
 
@@ -57,39 +105,25 @@ Three semantics that are easiest to get wrong (full details in `docs/Z.MQTT.md` 
 - `Options.Will` is only honoured when set before `Connect`.
 - MQTT 5.0 session retention needs **both** `CleanStart=False` **and** `SessionExpiryInterval>0`; 3.1.1 only looks at `CleanSession`.
 
-## Measured scale
-
-All numbers come from the original engineering records (`docs/kb/09`, `docs/kb/13`, `docs/doc/03`, `docs/doc/05`) and were measured on the same source tree:
-
-| Item | Result |
-| --- | --- |
-| Library self-test | 43 assertions; all ten compiler × target combinations pass **43/43** (Delphi 37 Win64 / Win32, FPC 3.2.2 Win64 / Win32, Linux x86_64, Debian 13.5, FreeBSD 15.1, macOS 10.13.6, Debian aarch64, Loongnix loongarch64) |
-| GUI demo self-tests | Five business demos (1108–1112) `selftest` 8/8 each; fifteen industry demos (1113–1127) `-selftest` 8/8 each (four steps for 3.1.1 and four for 5.0, 120 assertions in total); `-click` button path 8/8 each |
-| 100k connections | Windows 11 (16 logical cores / 16 GB, IOCP, 16 workers) 100000/100000 in 32.6 s, peak RSS 1.48 GB; Debian 13.5 (8 cores / 8 GB, epoll, 8 workers) 100000/100000 in 11.8 s (8457 conn/s), RSS 1.21 GB; FreeBSD 15.1 (8 cores / 8 GB, kqueue, 8 workers) 100000/100000, RSS 1.24 GB |
-| 100k fan-out | Windows: 2,000,000 deliveries, peak 389,657 msg/s; Linux: 2,000,000 deliveries, peak 548,887 msg/s; `dropped=0` |
-| 100k disconnect storm | ≤5 s to clear 100,000 connections after the process is killed (all three platforms) |
-| Soak | Windows, 100,000 idle connections for 30 minutes: 180 samples all `alive=100000 disconnects=0`, RSS 1.02–1.41 GB with no growth trend, 64 s cumulative CPU |
-| Backend comparison (10k connections, Windows) | IOCP 4,924 conn/s, 22,831 msg/s, PING 344 ms; old WSAPoll 2,601 conn/s, 15,601 msg/s, PING 703 ms |
-
 ## Repository layout and usage
 
-```text
-src/                             the library (10 .pas units, ~11k lines, Z.MQTT.* namespace)
-dep/                             Z base dependency closure (83 files: 33 .pas + 47 .inc + 2 .obj + Z.Define.inc)
-demos/                           54 GUI demos (27 scenarios × Delphi / Lazarus) and the build script
-  pmmake.pms                     generates / refreshes all 27 .dproj and 27 .lpi files and builds them
-  README.md / README_en.md       demo list, build instructions, verification record
-  screenshots/                   108 JPG UI screenshots (54 delphi/ + 54 lazarus/, quality 50)
-  delphi/_1101_ ... _1127_/      27 Delphi / VCL projects + kit/MqttDemoKit.pas shared framework
-  lazarus/_1101_ ... _1127_/     27 Lazarus / LCL projects + Common/MqttDemoKit.pas shared framework
-docs/                            document index and original technical notes (16 kb + 5 doc + Z.MQTT.md)
-  README.md / README_en.md       documentation index (Chinese / English)
-README.md                        Chinese overview
-README_en.md                     English overview (this file)
-source-data/                     raw inputs of this toolchain run (CodeBuilder config and notes)
-llms.txt                         structured repository index for LLMs / automation agents
-LICENSE                          MIT license
-```
+The directory layout is listed path by path:
+
+- `src/` — the library (10 `.pas` units, ~11k lines, `Z.MQTT.*` namespace).
+- `dep/` — Z base dependency closure (83 files: 33 `.pas` + 47 `.inc` + 2 `.obj` + `Z.Define.inc`).
+- `demos/` — 54 GUI demos (27 scenarios × Delphi / Lazarus) and the build script.
+  - `demos/pmmake.pms` — generates / refreshes all 27 `.dproj` and 27 `.lpi` files and builds them.
+  - `demos/README.md` / `demos/README_en.md` — demo list, build instructions, verification record.
+  - `demos/screenshots/` — 108 JPG UI screenshots (54 in `delphi/` + 54 in `lazarus/`, quality 50).
+  - `demos/delphi/_1101_ ... _1127_/` — 27 Delphi / VCL projects + `kit/MqttDemoKit.pas` shared framework.
+  - `demos/lazarus/_1101_ ... _1127_/` — 27 Lazarus / LCL projects + `Common/MqttDemoKit.pas` shared framework.
+- `docs/` — document index and original technical notes (16 `kb` chapters + 5 `doc` records + `Z.MQTT.md` entry).
+  - `docs/README.md` / `docs/README_en.md` — documentation index (Chinese / English).
+- `README.md` — Chinese overview.
+- `README_en.md` — English overview (this file).
+- `source-data/` — raw inputs of this toolchain run (CodeBuilder config and notes).
+- `llms.txt` — structured repository index for LLMs / automation agents.
+- `LICENSE` — MIT license.
 
 **Minimal usage**: add `src/` and `dep/` to your unit search path (Lazarus `OtherUnitFiles`, or Delphi global Library path / `DCC_UnitSearchPath`), then use the units you need:
 
@@ -150,15 +184,15 @@ Lazarus `.lpi` files embed relative `OtherUnitFiles` pointing at `src/`, `dep/` 
   6. `TMqttClient.Publish` still returns a packet id when sending fails; the return value cannot be used to judge delivery. The client `Publish` has no MQTT 5 property parameters (`ResponseTopic` / `CorrelationData` use a reply-topic + correlation-id convention, see demo 1121).
   7. On FPC the native `string` in callbacks is CP936 and cannot hold emoji (the payload and the library's `TMqttText` are unaffected).
   8. Not verified: iOS packaging, real Android hardware (the `.so` builds and emulator functionality was tested), 100k connections on Linux ARMv7 (only 1,000 connections measured), 100k on macOS.
-- **Cross-platform and dependency boundary**: measured targets are listed above; `docs/kb/10_构建与移植.md` records the ten build command lines and five porting pitfalls.
+- **Cross-platform and dependency boundary**: measured targets are listed above under "Measured scale"; `docs/kb/10_构建与移植.md` records the ten build command lines and five porting pitfalls.
 
 ## Related projects: the Z Pascal family
 
 Z-MQTT has **no code dependency** on the following repositories by the same author; each can be used on its own and they belong to the same Z Pascal family of technology and tooling:
 
-- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)** (this repository) — pure-Pascal MQTT 3.1 / 3.1.1 / 5.0 client and broker, measured at 100k-class connections.
+- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)** (this repository) — pure-Pascal MQTT 3.1 / 3.1.1 / 5.0 client and broker, measured at 100,000 connections on a single machine.
 - **[zCore](https://github.com/PassByYou888/zCore)** — the Z base library (the required closure is bundled in `dep/`, nothing to install).
-- **[Z-PasMake](https://github.com/PassByYou888/Z-PasMake)** — `pmmake`: script-driven generator and build driver for Lazarus / FPC `.lpi` and Delphi `.dproj`; `demos/pmmake.pms` uses it.
+- **[Z-Pas-Make](https://github.com/PassByYou888/Z-PasMake)** — `pmmake`: script-driven generator and build driver for Lazarus / FPC `.lpi` and Delphi `.dproj`; `demos/pmmake.pms` uses it.
 - **[Z-H264](https://github.com/PassByYou888/Z-H264)** — pure-Pascal H.264 codec, a sibling Z-family component repository.
 - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — pure-Pascal MiniAudio audio stack, a sibling Z-family component repository.
 
@@ -179,7 +213,7 @@ Z-MQTT has **no code dependency** on the following repositories by the same auth
 
 **老张 (GitHub: PassByYou888)**
 
-Author of the Z base library and toolchain. This project brings the Pascal community a pure-Pascal MQTT client and broker that needs no external DLL, compiles under both Delphi and FPC, and truly carries 100k-class connections.
+Author of the Z base library and toolchain. This project brings the Pascal community a pure-Pascal MQTT client and broker that needs no external DLL, compiles under both Delphi and FPC, truly carries 100k-class connections, and lets clients on multiple protocol versions interoperate on one broker.
 
 Issues, PRs and direct integration are welcome. Please compile and verify against your own scenario before adopting it.
 
