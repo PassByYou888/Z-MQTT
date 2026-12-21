@@ -142,4 +142,4 @@ B.MaxPacketSize := 1024 * 1024;
 B.LogLevel := mllWarning;       // 别用 Info，10 万连接日志会压死 IO
 ```
 
-配置好后先跑 `V:\_1104_MqttScaleDemo` 或 `t10_scale` 验证吞吐，再上业务。OS 侧参数（`somaxconn`、`ulimit -n`、端口范围）见 [09](09_容量与调优.md)，缺一样都到不了 10 万。
+配置好后先跑 `<demos>\_1104_MqttScaleDemo` 或 `t10_scale` 验证吞吐，再上业务。OS 侧参数（`somaxconn`、`ulimit -n`、端口范围）见 [09](09_容量与调优.md)，缺一样都到不了 10 万。

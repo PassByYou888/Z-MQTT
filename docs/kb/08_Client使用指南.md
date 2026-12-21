@@ -154,7 +154,7 @@ C.Free;         // 释放会话、reactor、选项
 |---|---|
 | 几十个连接 | `TMqttClient` 直接用 |
 | 上千到 10 万连接 | `TMqttReactor` + `ConnectEx` 自建 harness（`t10_scale` 的路子），或直接用 broker 侧压测工具 |
-| 只是想验证协议 | `V:\_1103_MqttCodecDemo` |
+| 只是想验证协议 | `<demos>\_1103_MqttCodecDemo` |
 
 这条不是性能优化建议，是架构约束：`TMqttClient` 的设计目标是“一个业务连接”，不是一个连接池。
 

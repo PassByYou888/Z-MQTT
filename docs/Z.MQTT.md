@@ -1,6 +1,6 @@
 # Z.MQTT 知识库入口（v1.4，2026-12-03）
 
-一句话：`X:\mqtt` 是**纯 Pascal、双编译器**的 MQTT 3.1 / 3.1.1 / 5.0 实现，客户端与 Broker 同库；Broker 单机实测 **10 万连接、10 万扇出**，Windows（IOCP）、Linux/Android（epoll）、FreeBSD/macOS（kqueue）都真跑过。
+一句话：`<core-lib>\mqtt` 是**纯 Pascal、双编译器**的 MQTT 3.1 / 3.1.1 / 5.0 实现，客户端与 Broker 同库；Broker 单机实测 **10 万连接、10 万扇出**，Windows（IOCP）、Linux/Android（epoll）、FreeBSD/macOS（kqueue）都真跑过。
 
 **这里是入口。深度内容在 [`kb/`](kb/00_索引与使用说明.md)，按主题分 15 篇；`doc/` 是冻结的工程记录，不要改。**
 
@@ -58,7 +58,7 @@ C.PublishText('plant/1/kwh', 'kwh=0.25', mqAtLeastOnce, False);
 
 ## 3. 单元职责
 
-源码**平铺**在 `X:\mqtt\`（没有 `src` 子目录；旧文档里的 `X:\mqtt\src` 是 2026-11-28 重构前的路径）。
+源码**平铺**在 `<core-lib>\mqtt\`（没有 `src` 子目录；旧文档里的 `<core-lib>\mqtt\src` 是 2026-11-28 重构前的路径）。
 
 | 单元 | 职责 | 什么时候直接用 |
 |---|---|---|
@@ -73,7 +73,7 @@ C.PublishText('plant/1/kwh', 'kwh=0.25', mqAtLeastOnce, False);
 | `Z.MQTT.Collections` | 开放寻址哈希（string→ptr / ptr→ptr） | 基本不用 |
 | `Z.MQTT.pas` | `uses Z.MQTT` 一次拿全 | 想省事 |
 
-**依赖边界（硬规矩）**：核心只依赖 RTL + `Z.Core`。不要把 `X:\server` 的 ZNet / CrossSocket 拉进来——这是同一份源码能同时在 FPC 3.2.2 与 Delphi 37 上编译的前提。
+**依赖边界（硬规矩）**：核心只依赖 RTL + `Z.Core`。不要把 `<core-lib>\server` 的 ZNet / CrossSocket 拉进来——这是同一份源码能同时在 FPC 3.2.2 与 Delphi 37 上编译的前提。
 
 ---
 
@@ -91,11 +91,11 @@ C.PublishText('plant/1/kwh', 'kwh=0.25', mqAtLeastOnce, False);
 
 ```powershell
 # Delphi Win64
-msbuild X.dproj /t:Rebuild /p:Platform=Win64 /p:Config=Release /p:DCC_UnitSearchPath=X:\mqtt%3BX:\.
+msbuild X.dproj /t:Rebuild /p:Platform=Win64 /p:Config=Release /p:DCC_UnitSearchPath=<core-lib>\mqtt%3BX:\.
 # Delphi 单文件
-dcc64 -B -UX:\mqtt;X:\ -NU.\dcu -TX.exe demo.dpr
-# FPC（Windows，快照目录，避免读到 X:\ 根上的旧 ppu）
-powershell -File C:\mqttwork\fpc_build2.ps1 -Program X:\mqtt\temp\probe\MqttFinishProbe.dpr
+dcc64 -B -UX:\mqtt;<core-lib> -NU.\dcu -TX.exe demo.dpr
+# FPC（Windows，快照目录，避免读到 <core-lib>\ 根上的旧 ppu）
+powershell -File <workspace>\fpc_build2.ps1 -Program <core-lib>\mqtt\temp\probe\MqttFinishProbe.dpr
 ```
 
 ```bash

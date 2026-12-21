@@ -78,7 +78,7 @@ Windows IOCP 在持有 `FLock` 的情况下回调 `OnData/OnConnected/OnDisconne
 
 ## 6. Linux 实测数据（Debian 13.5：8 核 / 8 GB，broker 与 load 同机，8 workers，epoll）
 
-先前的云主机 `ulimit -Sn/-Hn` 硬上限是 2048 且没有 `CAP_SYS_RESOURCE`，10 万 fd 物理做不出来（`t05_scale 1600` 直接 `socket error 24`）。这一轮换到一台普通 Debian 13.5（内核 6.12.111+deb13-amd64，硬上限 524288），做的是**真 10 万，不是小规模冒充**：
+先前的远程 Linux 主机 `ulimit -Sn/-Hn` 硬上限是 2048 且没有 `CAP_SYS_RESOURCE`，10 万 fd 物理做不出来（`t05_scale 1600` 直接 `socket error 24`）。这一轮换到一台普通 Debian 13.5（内核 6.12.111+deb13-amd64，硬上限 524288），做的是**真 10 万，不是小规模冒充**：
 
 ```
 sudo sysctl -w net.core.somaxconn=65535 net.ipv4.tcp_max_syn_backlog=65535 \
@@ -148,7 +148,7 @@ t10_scale pub  127.0.0.1 18894 20 200 bench/fan
 - Android64（aarch64）：`.\build.ps1 -Target android` 交叉编译通过（10584 行，链接 `libt07_delphi_e2e.so`）。
 - Linux 原生：`fpc -Mobjfpc -Sh -O2 -Fu$PWD/src -FU$PWD/build/units -o$PWD/build/bin/<t> tests/<t>/<t>.lpr`，套件 6/103/51/29/36/25/89 全绿，10 万连接实测见第 6 节。
 - FreeBSD 原生（FPC 3.2.3）：同上命令，套件 6/103/51/29/36/25/89 全绿，kqueue 后端 10 万连接实测见第 10 节。
-- **ARMv7 未在本轮复测**：本机没有 `ppcarm` 交叉编译器（`C:\lazarus\fpc\3.2.2\bin` 只有 `x86_64-win64`，Debian 只有 `x86_64-linux`），新代码的 ARMv7 结论只在 aarch64 上成立。
+- **ARMv7 未在本轮复测**：本机没有 `ppcarm` 交叉编译器（`<Lazarus>\fpc\3.2.2\bin` 只有 `x86_64-win64`，Debian 只有 `x86_64-linux`），新代码的 ARMv7 结论只在 aarch64 上成立。
 
 ## 9. 已知未完成 / 风险
 
