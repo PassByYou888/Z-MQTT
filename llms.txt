@@ -21,7 +21,7 @@ Z-MQTT 是一个纯 Pascal 实现的 MQTT 3.1 / 3.1.1 / 5.0 客户端与服务�
 - Source units under `src/` (10): Z.MQTT.pas (umbrella), Z.MQTT.Types, Z.MQTT.Buffer, Z.MQTT.Packet, Z.MQTT.Collections, Z.MQTT.Topic, Z.MQTT.Session, Z.MQTT.Net, Z.MQTT.Client, Z.MQTT.Broker (10,986 lines total)
 - Dependencies under `dep/` (83 files): 33 `.pas` + 47 `.inc` + 2 `.obj` (Z.MD5_32.obj, Z.MD5_64.obj) + cleaned `Z.Define.inc`; core depends only on RTL + `Z.Core` (do not pull in ZNet / CrossSocket)
 - Demos: 54 projects = 27 DPROJ (Delphi / VCL) + 27 LPI (Lazarus / LCL); shared demo frameworks `demos/delphi/kit/MqttDemoKit.pas` and `demos/lazarus/Common/`
-- Screenshots: 108 JPGs (quality 50) in `demos/screenshots/delphi/` (54) and `demos/screenshots/lazarus/` (54); per demo `_screen.jpg` (1280×800) plus `_screen_large.jpg` (Delphi) / `_screen_small.jpg` (Lazarus) (1440×900); all embedded with captions at the end of `README.md` and `README_en.md`
+- Screenshots: 108 JPGs (quality 50) in `demos/screenshots/delphi/` (54) and `demos/screenshots/lazarus/` (54); per demo `_screen.jpg` (1280×800 for 1101–1107, 1180×760 for 1108–1127) plus `_screen_large.jpg` (Delphi) / `_screen_small.jpg` (Lazarus) (1440×900); all embedded with captions at the end of `README.md` and `README_en.md`
 - Build script: `demos/pmmake.pms` (pmmake from Z-PasMake; generates 27 `.dproj` + 27 `.lpi`; optional `--build --mode=Release`)
 - Verified toolchain this release: FPC 3.2.2 / Lazarus 4.8; Delphi 13 / Studio 37.0 Win64
 - Compile verification this release: project generation 54/54 (0 failed); baseline compile **54/54 passed** (Lazarus 27/27, Delphi 27/27), compile-only, no runtime tests
