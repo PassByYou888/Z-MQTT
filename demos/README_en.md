@@ -8,64 +8,54 @@ This directory holds the 54 GUI demo projects of Z-MQTT: **27 scenarios × two i
 
 ## Directory layout
 
-```text
-demos/
-  pmmake.pms            project generation and batch build script (pmmake from Z-PasMake)
-  README.md / README_en.md
-  screenshots/
-    delphi/             54 JPGs: per demo _screen.jpg (1280×800) and _screen_large.jpg (1440×900)
-    lazarus/            54 JPGs: per demo _screen.jpg (1280×800) and _screen_small.jpg (1440×900)
-  delphi/
-    kit/MqttDemoKit.pas shared demo framework (Delphi / VCL)
-    _1101_ ... _1127_/  one directory per scenario: .dpr, .dproj, .res, Form.pas, Form.dfm
-  lazarus/
-    Common/             shared demo framework (Lazarus / LCL, 2 files)
-    _1101_ ... _1127_/  one directory per scenario: .lpr, .lpi, Form.pas, Form.lfm
-```
+The directory layout is listed path by path:
+
+- `demos/pmmake.pms` — project generation and batch build script (pmmake from Z-PasMake).
+- `demos/README.md` / `demos/README_en.md` — this index (Chinese / English).
+- `demos/screenshots/delphi/` — 54 JPGs: per demo `_screen.jpg` (1280×800) and `_screen_large.jpg` (1440×900).
+- `demos/screenshots/lazarus/` — 54 JPGs: per demo `_screen.jpg` (1280×800) and `_screen_small.jpg` (1440×900).
+- `demos/delphi/kit/MqttDemoKit.pas` — shared demo framework (Delphi / VCL).
+- `demos/delphi/_1101_ ... _1127_/` — one directory per scenario: `.dpr`, `.dproj`, `.res`, `Form.pas`, `Form.dfm`.
+- `demos/lazarus/Common/` — shared demo framework (Lazarus / LCL, 2 files).
+- `demos/lazarus/_1101_ ... _1127_/` — one directory per scenario: `.lpr`, `.lpi`, `Form.pas`, `Form.lfm`.
 
 ## Scenario list (27 scenarios, one Delphi and one Lazarus project each, 54 projects)
 
 ### Protocol and engine demos (7)
 
-| Directory | Purpose |
-| --- | --- |
-| `_1101_MqttBrokerDemo` | Embedded MQTT broker: start the listener, add subscribers, publish and receive live |
-| `_1102_MqttClientDemo` | MQTT client feature bench: connect / disconnect, subscribe, QoS 0/1/2 publish and message table |
-| `_1103_MqttCodecDemo` | MQTT codec workbench: pick a packet type, edit fields, encode to hex and decode back |
-| `_1104_MqttScaleDemo` | Connection scale bench: bulk connect, live curve and one-click fan-out broadcast |
-| `_1105_MqttSuiteDemo` | Full MQTT feature suite: both protocol versions, QoS 0/1/2, wildcards, retain, will, offline queue and shared subscriptions |
-| `_1106_MqttMatrixDemo` | MQTT interop matrix: one broker and nine 3.1 / 3.1.1 / 5.0 client pairs in a 3×3 round-trip matrix |
-| `_1107_MqttSessionDemo` | Session and offline queue bench: persistent session, offline replay and CleanStart wipe in four steps |
+- `_1101_MqttBrokerDemo` — Embedded MQTT broker: start the listener, add subscribers, publish and receive live
+- `_1102_MqttClientDemo` — MQTT client feature bench: connect / disconnect, subscribe, QoS 0/1/2 publish and message table
+- `_1103_MqttCodecDemo` — MQTT codec workbench: pick a packet type, edit fields, encode to hex and decode back
+- `_1104_MqttScaleDemo` — Connection scale bench: bulk connect, live curve and one-click fan-out broadcast
+- `_1105_MqttSuiteDemo` — Full MQTT feature suite: both protocol versions, QoS 0/1/2, wildcards, retain, will, offline queue and shared subscriptions
+- `_1106_MqttMatrixDemo` — MQTT interop matrix: one broker and nine 3.1 / 3.1.1 / 5.0 client pairs in a 3×3 round-trip matrix
+- `_1107_MqttSessionDemo` — Session and offline queue bench: persistent session, offline replay and CleanStart wipe in four steps
 
 ### Business scenario demos (5)
 
-| Directory | Purpose |
-| --- | --- |
-| `_1108_ColdChainDemo` | Cold chain monitoring: QoS1 offline replay, retained over-limit alarm and a QoS0 loss control group |
-| `_1109_OtaDemo` | OTA firmware rollout: chunked delivery and reassembly check on both 5.0 and 3.1.1 |
-| `_1110_AgvDemo` | Warehouse AGV dispatch: wildcard routing, will offline indication and QoS2 exactly-once handling |
-| `_1111_ChargeDemo` | EV charging billing: 30-frame energy total, 15-frame offline replay and retained tariff |
-| `_1112_BuildingDemo` | Multi-tenant building energy: tenant topic isolation, $share load sharing and retained settlement |
+- `_1108_ColdChainDemo` — Cold chain monitoring: QoS1 offline replay, retained over-limit alarm and a QoS0 loss control group
+- `_1109_OtaDemo` — OTA firmware rollout: chunked delivery and reassembly check on both 5.0 and 3.1.1
+- `_1110_AgvDemo` — Warehouse AGV dispatch: wildcard routing, will offline indication and QoS2 exactly-once handling
+- `_1111_ChargeDemo` — EV charging billing: 30-frame energy total, 15-frame offline replay and retained tariff
+- `_1112_BuildingDemo` — Multi-tenant building energy: tenant topic isolation, $share load sharing and retained settlement
 
 ### Industry scenario demos (15)
 
-| Directory | Purpose |
-| --- | --- |
-| `_1113_ElevatorDemo` | Elevator remote monitoring: QoS0 telemetry, QoS2 entrapment alarm, will and retained online / offline state |
-| `_1114_WaterDemo` | Water network pressure: QoS1 readings queued during an outage, replayed on reconnect, retained alarms |
-| `_1115_PowerDemo` | Power cabinet control: QoS2 command, QoS1 receipt, command-id idempotency and retained overtemperature flag |
-| `_1116_PumpDemo` | Hospital infusion pump telemetry: QoS1 data, 12-frame offline replay and retained critical alarm |
-| `_1117_GreenDemo` | Greenhouse threshold supervision: $share sharing vs plain fan-out, threshold retain and empty-payload clear |
-| `_1118_FleetDemo` | Fleet GPS tracking: QoS0 positions are not queued (60 dropped), QoS1 door events replay, latest position retained |
-| `_1119_TankDemo` | Tank farm leak supervision: QoS2 alarm, AbortConnection will trigger and retained overwrite |
-| `_1120_SmokeDemo` | Smoke detector estate: 60-frame heartbeat, 2 alarm frames replayed after host restart, retained alarm and clear |
-| `_1121_OeeDemo` | Production line OEE request / response: reply-topic and correlation-id pairing, 3 concurrent pairs, duplicate replies ignored |
-| `_1122_LampDemo` | Smart street lighting: group topic vs single-lamp topic, 10 retained lamp states, group switch-off |
-| `_1123_AirDemo` | Air quality panel: 3.1.1 legacy station and 5.0 panel mixed, bidirectional Chinese topics, retain, 20 frames with zero loss |
-| `_1124_ParkingDemo` | Parking billing: $share 15/15 split, both billing services involved, event-id idempotency and retained exit record |
-| `_1125_BoilerDemo` | Industrial boiler pressure safety: QoS2 overpressure records, will offline, 3-frame replay and online after recovery |
-| `_1126_SolarDemo` | Photovoltaic inverter curves: 8 × 500-byte chunks with checksum, offline replay, out-of-order reassembly and retained power |
-| `_1127_AccessDemo` | Visitor access control: OnAuthenticate allow / deny, empty ClientID assignment and retained welcome config |
+- `_1113_ElevatorDemo` — Elevator remote monitoring: QoS0 telemetry, QoS2 entrapment alarm, will and retained online / offline state
+- `_1114_WaterDemo` — Water network pressure: QoS1 readings queued during an outage, replayed on reconnect, retained alarms
+- `_1115_PowerDemo` — Power cabinet control: QoS2 command, QoS1 receipt, command-id idempotency and retained overtemperature flag
+- `_1116_PumpDemo` — Hospital infusion pump telemetry: QoS1 data, 12-frame offline replay and retained critical alarm
+- `_1117_GreenDemo` — Greenhouse threshold supervision: $share sharing vs plain fan-out, threshold retain and empty-payload clear
+- `_1118_FleetDemo` — Fleet GPS tracking: QoS0 positions are not queued (60 dropped), QoS1 door events replay, latest position retained
+- `_1119_TankDemo` — Tank farm leak supervision: QoS2 alarm, AbortConnection will trigger and retained overwrite
+- `_1120_SmokeDemo` — Smoke detector estate: 60-frame heartbeat, 2 alarm frames replayed after host restart, retained alarm and clear
+- `_1121_OeeDemo` — Production line OEE request / response: reply-topic and correlation-id pairing, 3 concurrent pairs, duplicate replies ignored
+- `_1122_LampDemo` — Smart street lighting: group topic vs single-lamp topic, 10 retained lamp states, group switch-off
+- `_1123_AirDemo` — Air quality panel: 3.1.1 legacy station and 5.0 panel mixed, bidirectional Chinese topics, retain, 20 frames with zero loss
+- `_1124_ParkingDemo` — Parking billing: $share 15/15 split, both billing services involved, event-id idempotency and retained exit record
+- `_1125_BoilerDemo` — Industrial boiler pressure safety: QoS2 overpressure records, will offline, 3-frame replay and online after recovery
+- `_1126_SolarDemo` — Photovoltaic inverter curves: 8 × 500-byte chunks with checksum, offline replay, out-of-order reassembly and retained power
+- `_1127_AccessDemo` — Visitor access control: OnAuthenticate allow / deny, empty ClientID assignment and retained welcome config
 
 ## Building the demos
 
