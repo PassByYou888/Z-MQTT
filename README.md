@@ -27,7 +27,7 @@
 - **客户端 + Broker 同库，一份源码双编译器**：`src/` 只有 10 个单元、约 1.1 万行纯 Pascal。同一个 `Z.MQTT` 库既能内嵌到业务程序里当 Broker（`TMqttBroker`），也能作为客户端连接任意标准 MQTT 服务器（`TMqttClient`）；Delphi 37 与 FPC 3.2.2 / 3.2.3 都能直接编译，不需要外部 DLL 或 C 绑定。
 - **四套原生网络后端，按平台自动选择**：Windows 用 IOCP，Linux / Android 用 epoll（含 `data` 偏移与事件 stride 的运行时自校准），FreeBSD / macOS 用 kqueue，其余平台回退 poll。没有跨平台抽象层中间件，直接对着系统 API 写。
 - **保留 Z 体系强依赖风格**：核心只依赖 RTL + `Z.Core`；仓库把所需的 Z 基础库依赖闭包完整放在 `dep/`（83 个文件 = 33 个 `.pas` + 47 个 `.inc` + 2 个 `.obj` + 清洗后的 `Z.Define.inc`），不剥离、不改写依赖架构，单元名保持原来的 `Z.MQTT.*`。
-- **54 个界面 demo 与 108 张真实截图**：27 个场景（协议/引擎演示 7 台、业务收尾 5 台、行业演示台 15 台）各有 Delphi / VCL 与 Lazarus / LCL 两个版本，统一由 `demos/pmmake.pms` 生成工程；每个 demo 有标准 1280×800 与扩展 1440×900 两张截图，全部在 `demos/screenshots/` 并直接展示在本文末尾。
+- **54 个界面 demo 与 108 张真实截图**：27 个场景（协议/引擎演示 7 台、业务收尾 5 台、行业演示台 15 台）各有 Delphi / VCL 与 Lazarus / LCL 两个版本，统一由 `demos/pmmake.pms` 生成工程；每个 demo 有标准尺寸（1101–1107 为 1280×800，1108–1127 为 1180×760）与扩展 1440×900 两张截图，全部在 `demos/screenshots/` 并直接展示在本文末尾。
 - **文档齐备、方便二次开发和 AI 接手**：母体知识库 16 篇（`docs/kb/`）加 5 篇冻结工程记录（`docs/doc/`）全部随仓库提供；`llms.txt` 提供面向大语言模型与自动化代理的结构化索引。
 
 ### 适用场景
@@ -174,7 +174,7 @@ Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`、`dep/` 与 `laz
   - 第 2 步：`pmmake` 重建 54 个 demo 工程（27 DPROJ + 27 LPI，0 失败）。
   - 第 3 步：基线编译 **54/54 通过**（Lazarus 27/27，FPC 3.2.2 / Lazarus 4.8；Delphi 27/27，Delphi 13 / Studio 37.0 Win64，Release）。本轮按既有验收口径**只做编译测试，不做运行测试**；demo 的运行时行为与库级 43 项自检不在本轮结论内。
   - **未做重命名**：用户确认保持原来的 `Z.MQTT.*` 单元名与文件名不变，因此没有 PascalUnitRewriter 任务单与 `.OX2` 数据源。
-- **截图与素材**：`demos/screenshots/` 收录来自原 Delphi demo 集与 Lazarus demo 集的 **108 张**已有界面截图（每个 demo 标准 1280×800 + 扩展 1440×900 各一张），已用 MemoryRaster 光栅库自行编译的转换器转为质量 50 的 JPG 并删除原 PNG；全部按分组带逐张说明直接显示在根 `README.md` / `README_en.md` 末尾。实测体积：PNG 3,930,092 B → q50 JPG 10,050,996 B（UI 文字截图 JPG 反而更大，按要求仍全部转换）。
+- **截图与素材**：`demos/screenshots/` 收录来自原 Delphi demo 集与 Lazarus demo 集的 **108 张**已有界面截图（每个 demo 标准尺寸 + 扩展 1440×900 各一张；标准图 1101–1107 为 1280×800，1108–1127 为 1180×760），已用 MemoryRaster 光栅库自行编译的转换器转为质量 50 的 JPG 并删除原 PNG；全部按分组带逐张说明直接显示在根 `README.md` / `README_en.md` 末尾。实测体积：PNG 3,930,092 B → q50 JPG 10,050,996 B（UI 文字截图 JPG 反而更大，按要求仍全部转换）。
 - **可复现数据源**：本次实际使用的 CodeBuilder 导出配置保存在 [`source-data/codebuilder/Z-MQTT.code_cfg`](source-data/codebuilder/Z-MQTT.code_cfg)，说明见 [`source-data/README.md`](source-data/README.md)。
 - **文档说明**：`docs/Z.MQTT.md`、`docs/kb/` 与 `docs/doc/` 收录母体原始技术笔记，正文保持原样——其中出现的母体时期绝对路径写法在本仓库中分别对应 `src/`、`dep/` 与 `demos/`；`doc/` 为冻结的历史工程记录，数字与 `kb/` 冲突时以 `kb/` 为准。核心只依赖 RTL + `Z.Core`，不要引入 ZNet / CrossSocket 等网络库（这是同一份源码同时通过 FPC 与 Delphi 编译的前提）。
 - **已知缺口（如实声明，完整版见 [`docs/kb/14_术语与FAQ.md`](docs/kb/14_术语与FAQ.md)）**：
@@ -225,7 +225,7 @@ Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区�
 
 ## 全部 Demo 界面截图
 
-下面 108 张截图对应全部 54 个 Delphi / Lazarus 演示工程：每个 demo 两张——标准 1280×800 界面（`_screen.jpg`）与扩展 1440×900 界面（Delphi 侧文件名带 `_large`，Lazarus 侧带 `_small`）。全部以 JPG（质量 50）保存并直接显示在首页；27 个场景分为三组：协议与引擎演示（1101–1107，7 台）、业务场景演示（1108–1112，5 台）、行业演示台（1113–1127，15 台）。
+下面 108 张截图对应全部 54 个 Delphi / Lazarus 演示工程：每个 demo 两张——标准界面（`_screen.jpg`：1101–1107 为 1280×800，1108–1127 为 1180×760）与扩展 1440×900 界面（Delphi 侧文件名带 `_large`，Lazarus 侧带 `_small`）。全部以 JPG（质量 50）保存并直接显示在首页；27 个场景分为三组：协议与引擎演示（1101–1107，7 台）、业务场景演示（1108–1112，5 台）、行业演示台（1113–1127，15 台）。
 
 ### Delphi · 协议与引擎演示（1101–1107，7 台）
 
@@ -287,41 +287,41 @@ Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区�
 
 ### Delphi · 业务场景演示（1108–1112，5 台）
 
-**`_1108_ColdChainDemo` — 冷链温控：QoS1 断线补传、越限 retain 告警、QoS0 丢包对照（1280×800 标准界面）**
+**`_1108_ColdChainDemo` — 冷链温控：QoS1 断线补传、越限 retain 告警、QoS0 丢包对照（1180×760 标准界面）**
 
-![delphi _1108_ColdChainDemo 1280x800](demos/screenshots/delphi/_1108_ColdChainDemo_screen.jpg)
+![delphi _1108_ColdChainDemo 1180x760](demos/screenshots/delphi/_1108_ColdChainDemo_screen.jpg)
 
 **`_1108_ColdChainDemo` — 冷链温控：QoS1 断线补传、越限 retain 告警、QoS0 丢包对照（1440×900 扩展界面）**
 
 ![delphi _1108_ColdChainDemo 1440x900](demos/screenshots/delphi/_1108_ColdChainDemo_screen_large.jpg)
 
-**`_1109_OtaDemo` — OTA 固件分发：分片下发、组包校验，5.0 与 3.1.1 各跑一遍（1280×800 标准界面）**
+**`_1109_OtaDemo` — OTA 固件分发：分片下发、组包校验，5.0 与 3.1.1 各跑一遍（1180×760 标准界面）**
 
-![delphi _1109_OtaDemo 1280x800](demos/screenshots/delphi/_1109_OtaDemo_screen.jpg)
+![delphi _1109_OtaDemo 1180x760](demos/screenshots/delphi/_1109_OtaDemo_screen.jpg)
 
 **`_1109_OtaDemo` — OTA 固件分发：分片下发、组包校验，5.0 与 3.1.1 各跑一遍（1440×900 扩展界面）**
 
 ![delphi _1109_OtaDemo 1440x900](demos/screenshots/delphi/_1109_OtaDemo_screen_large.jpg)
 
-**`_1110_AgvDemo` — 仓储 AGV 调度：通配符路由、遗嘱 offline、QoS2 两投一执行（1280×800 标准界面）**
+**`_1110_AgvDemo` — 仓储 AGV 调度：通配符路由、遗嘱 offline、QoS2 两投一执行（1180×760 标准界面）**
 
-![delphi _1110_AgvDemo 1280x800](demos/screenshots/delphi/_1110_AgvDemo_screen.jpg)
+![delphi _1110_AgvDemo 1180x760](demos/screenshots/delphi/_1110_AgvDemo_screen.jpg)
 
 **`_1110_AgvDemo` — 仓储 AGV 调度：通配符路由、遗嘱 offline、QoS2 两投一执行（1440×900 扩展界面）**
 
 ![delphi _1110_AgvDemo 1440x900](demos/screenshots/delphi/_1110_AgvDemo_screen_large.jpg)
 
-**`_1111_ChargeDemo` — 充电桩计费：30 帧电量累计、断线补传 15 帧、retain 电价（1280×800 标准界面）**
+**`_1111_ChargeDemo` — 充电桩计费：30 帧电量累计、断线补传 15 帧、retain 电价（1180×760 标准界面）**
 
-![delphi _1111_ChargeDemo 1280x800](demos/screenshots/delphi/_1111_ChargeDemo_screen.jpg)
+![delphi _1111_ChargeDemo 1180x760](demos/screenshots/delphi/_1111_ChargeDemo_screen.jpg)
 
 **`_1111_ChargeDemo` — 充电桩计费：30 帧电量累计、断线补传 15 帧、retain 电价（1440×900 扩展界面）**
 
 ![delphi _1111_ChargeDemo 1440x900](demos/screenshots/delphi/_1111_ChargeDemo_screen_large.jpg)
 
-**`_1112_BuildingDemo` — 楼宇多租户能耗：租户主题隔离、$share 共享订阅分摊与 retain 月结（1280×800 标准界面）**
+**`_1112_BuildingDemo` — 楼宇多租户能耗：租户主题隔离、$share 共享订阅分摊与 retain 月结（1180×760 标准界面）**
 
-![delphi _1112_BuildingDemo 1280x800](demos/screenshots/delphi/_1112_BuildingDemo_screen.jpg)
+![delphi _1112_BuildingDemo 1180x760](demos/screenshots/delphi/_1112_BuildingDemo_screen.jpg)
 
 **`_1112_BuildingDemo` — 楼宇多租户能耗：租户主题隔离、$share 共享订阅分摊与 retain 月结（1440×900 扩展界面）**
 
@@ -329,121 +329,121 @@ Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区�
 
 ### Delphi · 行业演示台（1113–1127，15 台）
 
-**`_1113_ElevatorDemo` — 电梯远程监测：QoS0 遥测、QoS2 困人告警、遗嘱与 retain 的 online / offline 状态（1280×800 标准界面）**
+**`_1113_ElevatorDemo` — 电梯远程监测：QoS0 遥测、QoS2 困人告警、遗嘱与 retain 的 online / offline 状态（1180×760 标准界面）**
 
-![delphi _1113_ElevatorDemo 1280x800](demos/screenshots/delphi/_1113_ElevatorDemo_screen.jpg)
+![delphi _1113_ElevatorDemo 1180x760](demos/screenshots/delphi/_1113_ElevatorDemo_screen.jpg)
 
 **`_1113_ElevatorDemo` — 电梯远程监测：QoS0 遥测、QoS2 困人告警、遗嘱与 retain 的 online / offline 状态（1440×900 扩展界面）**
 
 ![delphi _1113_ElevatorDemo 1440x900](demos/screenshots/delphi/_1113_ElevatorDemo_screen_large.jpg)
 
-**`_1114_WaterDemo` — 供水管网压力：断线期间 QoS1 压力数据入队、重连补传、越限 retain（1280×800 标准界面）**
+**`_1114_WaterDemo` — 供水管网压力：断线期间 QoS1 压力数据入队、重连补传、越限 retain（1180×760 标准界面）**
 
-![delphi _1114_WaterDemo 1280x800](demos/screenshots/delphi/_1114_WaterDemo_screen.jpg)
+![delphi _1114_WaterDemo 1180x760](demos/screenshots/delphi/_1114_WaterDemo_screen.jpg)
 
 **`_1114_WaterDemo` — 供水管网压力：断线期间 QoS1 压力数据入队、重连补传、越限 retain（1440×900 扩展界面）**
 
 ![delphi _1114_WaterDemo 1440x900](demos/screenshots/delphi/_1114_WaterDemo_screen_large.jpg)
 
-**`_1115_PowerDemo` — 配电房分闸控制：QoS2 指令、QoS1 回执、command id 幂等与超温 retain（1280×800 标准界面）**
+**`_1115_PowerDemo` — 配电房分闸控制：QoS2 指令、QoS1 回执、command id 幂等与超温 retain（1180×760 标准界面）**
 
-![delphi _1115_PowerDemo 1280x800](demos/screenshots/delphi/_1115_PowerDemo_screen.jpg)
+![delphi _1115_PowerDemo 1180x760](demos/screenshots/delphi/_1115_PowerDemo_screen.jpg)
 
 **`_1115_PowerDemo` — 配电房分闸控制：QoS2 指令、QoS1 回执、command id 幂等与超温 retain（1440×900 扩展界面）**
 
 ![delphi _1115_PowerDemo 1440x900](demos/screenshots/delphi/_1115_PowerDemo_screen_large.jpg)
 
-**`_1116_PumpDemo` — 医院输液泵遥测：QoS1 数据、12 帧离线补传与危急值 retain（1280×800 标准界面）**
+**`_1116_PumpDemo` — 医院输液泵遥测：QoS1 数据、12 帧离线补传与危急值 retain（1180×760 标准界面）**
 
-![delphi _1116_PumpDemo 1280x800](demos/screenshots/delphi/_1116_PumpDemo_screen.jpg)
+![delphi _1116_PumpDemo 1180x760](demos/screenshots/delphi/_1116_PumpDemo_screen.jpg)
 
 **`_1116_PumpDemo` — 医院输液泵遥测：QoS1 数据、12 帧离线补传与危急值 retain（1440×900 扩展界面）**
 
 ![delphi _1116_PumpDemo 1440x900](demos/screenshots/delphi/_1116_PumpDemo_screen_large.jpg)
 
-**`_1117_GreenDemo` — 温室阈值监管：$share 共享订阅分摊与普通扇出对照，阈值 retain 与空载荷清除（1280×800 标准界面）**
+**`_1117_GreenDemo` — 温室阈值监管：$share 共享订阅分摊与普通扇出对照，阈值 retain 与空载荷清除（1180×760 标准界面）**
 
-![delphi _1117_GreenDemo 1280x800](demos/screenshots/delphi/_1117_GreenDemo_screen.jpg)
+![delphi _1117_GreenDemo 1180x760](demos/screenshots/delphi/_1117_GreenDemo_screen.jpg)
 
 **`_1117_GreenDemo` — 温室阈值监管：$share 共享订阅分摊与普通扇出对照，阈值 retain 与空载荷清除（1440×900 扩展界面）**
 
 ![delphi _1117_GreenDemo 1440x900](demos/screenshots/delphi/_1117_GreenDemo_screen_large.jpg)
 
-**`_1118_FleetDemo` — 车队 GPS 追踪：QoS0 位置不排队（60 条丢弃）与 QoS1 车门事件补传、最新位置 retain（1280×800 标准界面）**
+**`_1118_FleetDemo` — 车队 GPS 追踪：QoS0 位置不排队（60 条丢弃）与 QoS1 车门事件补传、最新位置 retain（1180×760 标准界面）**
 
-![delphi _1118_FleetDemo 1280x800](demos/screenshots/delphi/_1118_FleetDemo_screen.jpg)
+![delphi _1118_FleetDemo 1180x760](demos/screenshots/delphi/_1118_FleetDemo_screen.jpg)
 
 **`_1118_FleetDemo` — 车队 GPS 追踪：QoS0 位置不排队（60 条丢弃）与 QoS1 车门事件补传、最新位置 retain（1440×900 扩展界面）**
 
 ![delphi _1118_FleetDemo 1440x900](demos/screenshots/delphi/_1118_FleetDemo_screen_large.jpg)
 
-**`_1119_TankDemo` — 储罐泄漏监管：QoS2 告警、AbortConnection 触发遗嘱与 retain 覆盖（1280×800 标准界面）**
+**`_1119_TankDemo` — 储罐泄漏监管：QoS2 告警、AbortConnection 触发遗嘱与 retain 覆盖（1180×760 标准界面）**
 
-![delphi _1119_TankDemo 1280x800](demos/screenshots/delphi/_1119_TankDemo_screen.jpg)
+![delphi _1119_TankDemo 1180x760](demos/screenshots/delphi/_1119_TankDemo_screen.jpg)
 
 **`_1119_TankDemo` — 储罐泄漏监管：QoS2 告警、AbortConnection 触发遗嘱与 retain 覆盖（1440×900 扩展界面）**
 
 ![delphi _1119_TankDemo 1440x900](demos/screenshots/delphi/_1119_TankDemo_screen_large.jpg)
 
-**`_1120_SmokeDemo` — 烟感主机：60 帧心跳、主机重启后 2 条火警补传、retain 告警与空载荷清除（1280×800 标准界面）**
+**`_1120_SmokeDemo` — 烟感主机：60 帧心跳、主机重启后 2 条火警补传、retain 告警与空载荷清除（1180×760 标准界面）**
 
-![delphi _1120_SmokeDemo 1280x800](demos/screenshots/delphi/_1120_SmokeDemo_screen.jpg)
+![delphi _1120_SmokeDemo 1180x760](demos/screenshots/delphi/_1120_SmokeDemo_screen.jpg)
 
 **`_1120_SmokeDemo` — 烟感主机：60 帧心跳、主机重启后 2 条火警补传、retain 告警与空载荷清除（1440×900 扩展界面）**
 
 ![delphi _1120_SmokeDemo 1440x900](demos/screenshots/delphi/_1120_SmokeDemo_screen_large.jpg)
 
-**`_1121_OeeDemo` — 产线 OEE 请求 / 响应：回复主题与关联 id 配对、3 并发配对、重复响应忽略（1280×800 标准界面）**
+**`_1121_OeeDemo` — 产线 OEE 请求 / 响应：回复主题与关联 id 配对、3 并发配对、重复响应忽略（1180×760 标准界面）**
 
-![delphi _1121_OeeDemo 1280x800](demos/screenshots/delphi/_1121_OeeDemo_screen.jpg)
+![delphi _1121_OeeDemo 1180x760](demos/screenshots/delphi/_1121_OeeDemo_screen.jpg)
 
 **`_1121_OeeDemo` — 产线 OEE 请求 / 响应：回复主题与关联 id 配对、3 并发配对、重复响应忽略（1440×900 扩展界面）**
 
 ![delphi _1121_OeeDemo 1440x900](demos/screenshots/delphi/_1121_OeeDemo_screen_large.jpg)
 
-**`_1122_LampDemo` — 智慧路灯：整街组主题与单灯主题、10 盏状态 retain、整组关闭（1280×800 标准界面）**
+**`_1122_LampDemo` — 智慧路灯：整街组主题与单灯主题、10 盏状态 retain、整组关闭（1180×760 标准界面）**
 
-![delphi _1122_LampDemo 1280x800](demos/screenshots/delphi/_1122_LampDemo_screen.jpg)
+![delphi _1122_LampDemo 1180x760](demos/screenshots/delphi/_1122_LampDemo_screen.jpg)
 
 **`_1122_LampDemo` — 智慧路灯：整街组主题与单灯主题、10 盏状态 retain、整组关闭（1440×900 扩展界面）**
 
 ![delphi _1122_LampDemo 1440x900](demos/screenshots/delphi/_1122_LampDemo_screen_large.jpg)
 
-**`_1123_AirDemo` — 空气质量面板：3.1.1 老站点与 5.0 新面板混装、中文主题双向、retain、20 帧零丢失（1280×800 标准界面）**
+**`_1123_AirDemo` — 空气质量面板：3.1.1 老站点与 5.0 新面板混装、中文主题双向、retain、20 帧零丢失（1180×760 标准界面）**
 
-![delphi _1123_AirDemo 1280x800](demos/screenshots/delphi/_1123_AirDemo_screen.jpg)
+![delphi _1123_AirDemo 1180x760](demos/screenshots/delphi/_1123_AirDemo_screen.jpg)
 
 **`_1123_AirDemo` — 空气质量面板：3.1.1 老站点与 5.0 新面板混装、中文主题双向、retain、20 帧零丢失（1440×900 扩展界面）**
 
 ![delphi _1123_AirDemo 1440x900](demos/screenshots/delphi/_1123_AirDemo_screen_large.jpg)
 
-**`_1124_ParkingDemo` — 停车计费：$share 15/15 分摊、双服务都参与、event id 幂等与出场记录 retain（1280×800 标准界面）**
+**`_1124_ParkingDemo` — 停车计费：$share 15/15 分摊、双服务都参与、event id 幂等与出场记录 retain（1180×760 标准界面）**
 
-![delphi _1124_ParkingDemo 1280x800](demos/screenshots/delphi/_1124_ParkingDemo_screen.jpg)
+![delphi _1124_ParkingDemo 1180x760](demos/screenshots/delphi/_1124_ParkingDemo_screen.jpg)
 
 **`_1124_ParkingDemo` — 停车计费：$share 15/15 分摊、双服务都参与、event id 幂等与出场记录 retain（1440×900 扩展界面）**
 
 ![delphi _1124_ParkingDemo 1440x900](demos/screenshots/delphi/_1124_ParkingDemo_screen_large.jpg)
 
-**`_1125_BoilerDemo` — 工业锅炉压力安全：QoS2 超压记录、遗嘱 offline、恢复后补传 3 条与 online（1280×800 标准界面）**
+**`_1125_BoilerDemo` — 工业锅炉压力安全：QoS2 超压记录、遗嘱 offline、恢复后补传 3 条与 online（1180×760 标准界面）**
 
-![delphi _1125_BoilerDemo 1280x800](demos/screenshots/delphi/_1125_BoilerDemo_screen.jpg)
+![delphi _1125_BoilerDemo 1180x760](demos/screenshots/delphi/_1125_BoilerDemo_screen.jpg)
 
 **`_1125_BoilerDemo` — 工业锅炉压力安全：QoS2 超压记录、遗嘱 offline、恢复后补传 3 条与 online（1440×900 扩展界面）**
 
 ![delphi _1125_BoilerDemo 1440x900](demos/screenshots/delphi/_1125_BoilerDemo_screen_large.jpg)
 
-**`_1126_SolarDemo` — 光伏逆变器曲线：8 片 × 500 字节组包校验、断网补传、乱序重组与功率 retain（1280×800 标准界面）**
+**`_1126_SolarDemo` — 光伏逆变器曲线：8 片 × 500 字节组包校验、断网补传、乱序重组与功率 retain（1180×760 标准界面）**
 
-![delphi _1126_SolarDemo 1280x800](demos/screenshots/delphi/_1126_SolarDemo_screen.jpg)
+![delphi _1126_SolarDemo 1180x760](demos/screenshots/delphi/_1126_SolarDemo_screen.jpg)
 
 **`_1126_SolarDemo` — 光伏逆变器曲线：8 片 × 500 字节组包校验、断网补传、乱序重组与功率 retain（1440×900 扩展界面）**
 
 ![delphi _1126_SolarDemo 1440x900](demos/screenshots/delphi/_1126_SolarDemo_screen_large.jpg)
 
-**`_1127_AccessDemo` — 访客门禁：OnAuthenticate 放行 / 拒绝、空 ClientID 分配与欢迎配置 retain（1280×800 标准界面）**
+**`_1127_AccessDemo` — 访客门禁：OnAuthenticate 放行 / 拒绝、空 ClientID 分配与欢迎配置 retain（1180×760 标准界面）**
 
-![delphi _1127_AccessDemo 1280x800](demos/screenshots/delphi/_1127_AccessDemo_screen.jpg)
+![delphi _1127_AccessDemo 1180x760](demos/screenshots/delphi/_1127_AccessDemo_screen.jpg)
 
 **`_1127_AccessDemo` — 访客门禁：OnAuthenticate 放行 / 拒绝、空 ClientID 分配与欢迎配置 retain（1440×900 扩展界面）**
 
@@ -509,41 +509,41 @@ Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区�
 
 ### Lazarus · 业务场景演示（1108–1112，5 台）
 
-**`_1108_ColdChainDemo` — 冷链温控：QoS1 断线补传、越限 retain 告警、QoS0 丢包对照（1280×800 标准界面）**
+**`_1108_ColdChainDemo` — 冷链温控：QoS1 断线补传、越限 retain 告警、QoS0 丢包对照（1180×760 标准界面）**
 
-![lazarus _1108_ColdChainDemo 1280x800](demos/screenshots/lazarus/_1108_ColdChainDemo_screen.jpg)
+![lazarus _1108_ColdChainDemo 1180x760](demos/screenshots/lazarus/_1108_ColdChainDemo_screen.jpg)
 
 **`_1108_ColdChainDemo` — 冷链温控：QoS1 断线补传、越限 retain 告警、QoS0 丢包对照（1440×900 扩展界面）**
 
 ![lazarus _1108_ColdChainDemo 1440x900](demos/screenshots/lazarus/_1108_ColdChainDemo_screen_small.jpg)
 
-**`_1109_OtaDemo` — OTA 固件分发：分片下发、组包校验，5.0 与 3.1.1 各跑一遍（1280×800 标准界面）**
+**`_1109_OtaDemo` — OTA 固件分发：分片下发、组包校验，5.0 与 3.1.1 各跑一遍（1180×760 标准界面）**
 
-![lazarus _1109_OtaDemo 1280x800](demos/screenshots/lazarus/_1109_OtaDemo_screen.jpg)
+![lazarus _1109_OtaDemo 1180x760](demos/screenshots/lazarus/_1109_OtaDemo_screen.jpg)
 
 **`_1109_OtaDemo` — OTA 固件分发：分片下发、组包校验，5.0 与 3.1.1 各跑一遍（1440×900 扩展界面）**
 
 ![lazarus _1109_OtaDemo 1440x900](demos/screenshots/lazarus/_1109_OtaDemo_screen_small.jpg)
 
-**`_1110_AgvDemo` — 仓储 AGV 调度：通配符路由、遗嘱 offline、QoS2 两投一执行（1280×800 标准界面）**
+**`_1110_AgvDemo` — 仓储 AGV 调度：通配符路由、遗嘱 offline、QoS2 两投一执行（1180×760 标准界面）**
 
-![lazarus _1110_AgvDemo 1280x800](demos/screenshots/lazarus/_1110_AgvDemo_screen.jpg)
+![lazarus _1110_AgvDemo 1180x760](demos/screenshots/lazarus/_1110_AgvDemo_screen.jpg)
 
 **`_1110_AgvDemo` — 仓储 AGV 调度：通配符路由、遗嘱 offline、QoS2 两投一执行（1440×900 扩展界面）**
 
 ![lazarus _1110_AgvDemo 1440x900](demos/screenshots/lazarus/_1110_AgvDemo_screen_small.jpg)
 
-**`_1111_ChargeDemo` — 充电桩计费：30 帧电量累计、断线补传 15 帧、retain 电价（1280×800 标准界面）**
+**`_1111_ChargeDemo` — 充电桩计费：30 帧电量累计、断线补传 15 帧、retain 电价（1180×760 标准界面）**
 
-![lazarus _1111_ChargeDemo 1280x800](demos/screenshots/lazarus/_1111_ChargeDemo_screen.jpg)
+![lazarus _1111_ChargeDemo 1180x760](demos/screenshots/lazarus/_1111_ChargeDemo_screen.jpg)
 
 **`_1111_ChargeDemo` — 充电桩计费：30 帧电量累计、断线补传 15 帧、retain 电价（1440×900 扩展界面）**
 
 ![lazarus _1111_ChargeDemo 1440x900](demos/screenshots/lazarus/_1111_ChargeDemo_screen_small.jpg)
 
-**`_1112_BuildingDemo` — 楼宇多租户能耗：租户主题隔离、$share 共享订阅分摊与 retain 月结（1280×800 标准界面）**
+**`_1112_BuildingDemo` — 楼宇多租户能耗：租户主题隔离、$share 共享订阅分摊与 retain 月结（1180×760 标准界面）**
 
-![lazarus _1112_BuildingDemo 1280x800](demos/screenshots/lazarus/_1112_BuildingDemo_screen.jpg)
+![lazarus _1112_BuildingDemo 1180x760](demos/screenshots/lazarus/_1112_BuildingDemo_screen.jpg)
 
 **`_1112_BuildingDemo` — 楼宇多租户能耗：租户主题隔离、$share 共享订阅分摊与 retain 月结（1440×900 扩展界面）**
 
@@ -551,121 +551,121 @@ Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区�
 
 ### Lazarus · 行业演示台（1113–1127，15 台）
 
-**`_1113_ElevatorDemo` — 电梯远程监测：QoS0 遥测、QoS2 困人告警、遗嘱与 retain 的 online / offline 状态（1280×800 标准界面）**
+**`_1113_ElevatorDemo` — 电梯远程监测：QoS0 遥测、QoS2 困人告警、遗嘱与 retain 的 online / offline 状态（1180×760 标准界面）**
 
-![lazarus _1113_ElevatorDemo 1280x800](demos/screenshots/lazarus/_1113_ElevatorDemo_screen.jpg)
+![lazarus _1113_ElevatorDemo 1180x760](demos/screenshots/lazarus/_1113_ElevatorDemo_screen.jpg)
 
 **`_1113_ElevatorDemo` — 电梯远程监测：QoS0 遥测、QoS2 困人告警、遗嘱与 retain 的 online / offline 状态（1440×900 扩展界面）**
 
 ![lazarus _1113_ElevatorDemo 1440x900](demos/screenshots/lazarus/_1113_ElevatorDemo_screen_small.jpg)
 
-**`_1114_WaterDemo` — 供水管网压力：断线期间 QoS1 压力数据入队、重连补传、越限 retain（1280×800 标准界面）**
+**`_1114_WaterDemo` — 供水管网压力：断线期间 QoS1 压力数据入队、重连补传、越限 retain（1180×760 标准界面）**
 
-![lazarus _1114_WaterDemo 1280x800](demos/screenshots/lazarus/_1114_WaterDemo_screen.jpg)
+![lazarus _1114_WaterDemo 1180x760](demos/screenshots/lazarus/_1114_WaterDemo_screen.jpg)
 
 **`_1114_WaterDemo` — 供水管网压力：断线期间 QoS1 压力数据入队、重连补传、越限 retain（1440×900 扩展界面）**
 
 ![lazarus _1114_WaterDemo 1440x900](demos/screenshots/lazarus/_1114_WaterDemo_screen_small.jpg)
 
-**`_1115_PowerDemo` — 配电房分闸控制：QoS2 指令、QoS1 回执、command id 幂等与超温 retain（1280×800 标准界面）**
+**`_1115_PowerDemo` — 配电房分闸控制：QoS2 指令、QoS1 回执、command id 幂等与超温 retain（1180×760 标准界面）**
 
-![lazarus _1115_PowerDemo 1280x800](demos/screenshots/lazarus/_1115_PowerDemo_screen.jpg)
+![lazarus _1115_PowerDemo 1180x760](demos/screenshots/lazarus/_1115_PowerDemo_screen.jpg)
 
 **`_1115_PowerDemo` — 配电房分闸控制：QoS2 指令、QoS1 回执、command id 幂等与超温 retain（1440×900 扩展界面）**
 
 ![lazarus _1115_PowerDemo 1440x900](demos/screenshots/lazarus/_1115_PowerDemo_screen_small.jpg)
 
-**`_1116_PumpDemo` — 医院输液泵遥测：QoS1 数据、12 帧离线补传与危急值 retain（1280×800 标准界面）**
+**`_1116_PumpDemo` — 医院输液泵遥测：QoS1 数据、12 帧离线补传与危急值 retain（1180×760 标准界面）**
 
-![lazarus _1116_PumpDemo 1280x800](demos/screenshots/lazarus/_1116_PumpDemo_screen.jpg)
+![lazarus _1116_PumpDemo 1180x760](demos/screenshots/lazarus/_1116_PumpDemo_screen.jpg)
 
 **`_1116_PumpDemo` — 医院输液泵遥测：QoS1 数据、12 帧离线补传与危急值 retain（1440×900 扩展界面）**
 
 ![lazarus _1116_PumpDemo 1440x900](demos/screenshots/lazarus/_1116_PumpDemo_screen_small.jpg)
 
-**`_1117_GreenDemo` — 温室阈值监管：$share 共享订阅分摊与普通扇出对照，阈值 retain 与空载荷清除（1280×800 标准界面）**
+**`_1117_GreenDemo` — 温室阈值监管：$share 共享订阅分摊与普通扇出对照，阈值 retain 与空载荷清除（1180×760 标准界面）**
 
-![lazarus _1117_GreenDemo 1280x800](demos/screenshots/lazarus/_1117_GreenDemo_screen.jpg)
+![lazarus _1117_GreenDemo 1180x760](demos/screenshots/lazarus/_1117_GreenDemo_screen.jpg)
 
 **`_1117_GreenDemo` — 温室阈值监管：$share 共享订阅分摊与普通扇出对照，阈值 retain 与空载荷清除（1440×900 扩展界面）**
 
 ![lazarus _1117_GreenDemo 1440x900](demos/screenshots/lazarus/_1117_GreenDemo_screen_small.jpg)
 
-**`_1118_FleetDemo` — 车队 GPS 追踪：QoS0 位置不排队（60 条丢弃）与 QoS1 车门事件补传、最新位置 retain（1280×800 标准界面）**
+**`_1118_FleetDemo` — 车队 GPS 追踪：QoS0 位置不排队（60 条丢弃）与 QoS1 车门事件补传、最新位置 retain（1180×760 标准界面）**
 
-![lazarus _1118_FleetDemo 1280x800](demos/screenshots/lazarus/_1118_FleetDemo_screen.jpg)
+![lazarus _1118_FleetDemo 1180x760](demos/screenshots/lazarus/_1118_FleetDemo_screen.jpg)
 
 **`_1118_FleetDemo` — 车队 GPS 追踪：QoS0 位置不排队（60 条丢弃）与 QoS1 车门事件补传、最新位置 retain（1440×900 扩展界面）**
 
 ![lazarus _1118_FleetDemo 1440x900](demos/screenshots/lazarus/_1118_FleetDemo_screen_small.jpg)
 
-**`_1119_TankDemo` — 储罐泄漏监管：QoS2 告警、AbortConnection 触发遗嘱与 retain 覆盖（1280×800 标准界面）**
+**`_1119_TankDemo` — 储罐泄漏监管：QoS2 告警、AbortConnection 触发遗嘱与 retain 覆盖（1180×760 标准界面）**
 
-![lazarus _1119_TankDemo 1280x800](demos/screenshots/lazarus/_1119_TankDemo_screen.jpg)
+![lazarus _1119_TankDemo 1180x760](demos/screenshots/lazarus/_1119_TankDemo_screen.jpg)
 
 **`_1119_TankDemo` — 储罐泄漏监管：QoS2 告警、AbortConnection 触发遗嘱与 retain 覆盖（1440×900 扩展界面）**
 
 ![lazarus _1119_TankDemo 1440x900](demos/screenshots/lazarus/_1119_TankDemo_screen_small.jpg)
 
-**`_1120_SmokeDemo` — 烟感主机：60 帧心跳、主机重启后 2 条火警补传、retain 告警与空载荷清除（1280×800 标准界面）**
+**`_1120_SmokeDemo` — 烟感主机：60 帧心跳、主机重启后 2 条火警补传、retain 告警与空载荷清除（1180×760 标准界面）**
 
-![lazarus _1120_SmokeDemo 1280x800](demos/screenshots/lazarus/_1120_SmokeDemo_screen.jpg)
+![lazarus _1120_SmokeDemo 1180x760](demos/screenshots/lazarus/_1120_SmokeDemo_screen.jpg)
 
 **`_1120_SmokeDemo` — 烟感主机：60 帧心跳、主机重启后 2 条火警补传、retain 告警与空载荷清除（1440×900 扩展界面）**
 
 ![lazarus _1120_SmokeDemo 1440x900](demos/screenshots/lazarus/_1120_SmokeDemo_screen_small.jpg)
 
-**`_1121_OeeDemo` — 产线 OEE 请求 / 响应：回复主题与关联 id 配对、3 并发配对、重复响应忽略（1280×800 标准界面）**
+**`_1121_OeeDemo` — 产线 OEE 请求 / 响应：回复主题与关联 id 配对、3 并发配对、重复响应忽略（1180×760 标准界面）**
 
-![lazarus _1121_OeeDemo 1280x800](demos/screenshots/lazarus/_1121_OeeDemo_screen.jpg)
+![lazarus _1121_OeeDemo 1180x760](demos/screenshots/lazarus/_1121_OeeDemo_screen.jpg)
 
 **`_1121_OeeDemo` — 产线 OEE 请求 / 响应：回复主题与关联 id 配对、3 并发配对、重复响应忽略（1440×900 扩展界面）**
 
 ![lazarus _1121_OeeDemo 1440x900](demos/screenshots/lazarus/_1121_OeeDemo_screen_small.jpg)
 
-**`_1122_LampDemo` — 智慧路灯：整街组主题与单灯主题、10 盏状态 retain、整组关闭（1280×800 标准界面）**
+**`_1122_LampDemo` — 智慧路灯：整街组主题与单灯主题、10 盏状态 retain、整组关闭（1180×760 标准界面）**
 
-![lazarus _1122_LampDemo 1280x800](demos/screenshots/lazarus/_1122_LampDemo_screen.jpg)
+![lazarus _1122_LampDemo 1180x760](demos/screenshots/lazarus/_1122_LampDemo_screen.jpg)
 
 **`_1122_LampDemo` — 智慧路灯：整街组主题与单灯主题、10 盏状态 retain、整组关闭（1440×900 扩展界面）**
 
 ![lazarus _1122_LampDemo 1440x900](demos/screenshots/lazarus/_1122_LampDemo_screen_small.jpg)
 
-**`_1123_AirDemo` — 空气质量面板：3.1.1 老站点与 5.0 新面板混装、中文主题双向、retain、20 帧零丢失（1280×800 标准界面）**
+**`_1123_AirDemo` — 空气质量面板：3.1.1 老站点与 5.0 新面板混装、中文主题双向、retain、20 帧零丢失（1180×760 标准界面）**
 
-![lazarus _1123_AirDemo 1280x800](demos/screenshots/lazarus/_1123_AirDemo_screen.jpg)
+![lazarus _1123_AirDemo 1180x760](demos/screenshots/lazarus/_1123_AirDemo_screen.jpg)
 
 **`_1123_AirDemo` — 空气质量面板：3.1.1 老站点与 5.0 新面板混装、中文主题双向、retain、20 帧零丢失（1440×900 扩展界面）**
 
 ![lazarus _1123_AirDemo 1440x900](demos/screenshots/lazarus/_1123_AirDemo_screen_small.jpg)
 
-**`_1124_ParkingDemo` — 停车计费：$share 15/15 分摊、双服务都参与、event id 幂等与出场记录 retain（1280×800 标准界面）**
+**`_1124_ParkingDemo` — 停车计费：$share 15/15 分摊、双服务都参与、event id 幂等与出场记录 retain（1180×760 标准界面）**
 
-![lazarus _1124_ParkingDemo 1280x800](demos/screenshots/lazarus/_1124_ParkingDemo_screen.jpg)
+![lazarus _1124_ParkingDemo 1180x760](demos/screenshots/lazarus/_1124_ParkingDemo_screen.jpg)
 
 **`_1124_ParkingDemo` — 停车计费：$share 15/15 分摊、双服务都参与、event id 幂等与出场记录 retain（1440×900 扩展界面）**
 
 ![lazarus _1124_ParkingDemo 1440x900](demos/screenshots/lazarus/_1124_ParkingDemo_screen_small.jpg)
 
-**`_1125_BoilerDemo` — 工业锅炉压力安全：QoS2 超压记录、遗嘱 offline、恢复后补传 3 条与 online（1280×800 标准界面）**
+**`_1125_BoilerDemo` — 工业锅炉压力安全：QoS2 超压记录、遗嘱 offline、恢复后补传 3 条与 online（1180×760 标准界面）**
 
-![lazarus _1125_BoilerDemo 1280x800](demos/screenshots/lazarus/_1125_BoilerDemo_screen.jpg)
+![lazarus _1125_BoilerDemo 1180x760](demos/screenshots/lazarus/_1125_BoilerDemo_screen.jpg)
 
 **`_1125_BoilerDemo` — 工业锅炉压力安全：QoS2 超压记录、遗嘱 offline、恢复后补传 3 条与 online（1440×900 扩展界面）**
 
 ![lazarus _1125_BoilerDemo 1440x900](demos/screenshots/lazarus/_1125_BoilerDemo_screen_small.jpg)
 
-**`_1126_SolarDemo` — 光伏逆变器曲线：8 片 × 500 字节组包校验、断网补传、乱序重组与功率 retain（1280×800 标准界面）**
+**`_1126_SolarDemo` — 光伏逆变器曲线：8 片 × 500 字节组包校验、断网补传、乱序重组与功率 retain（1180×760 标准界面）**
 
-![lazarus _1126_SolarDemo 1280x800](demos/screenshots/lazarus/_1126_SolarDemo_screen.jpg)
+![lazarus _1126_SolarDemo 1180x760](demos/screenshots/lazarus/_1126_SolarDemo_screen.jpg)
 
 **`_1126_SolarDemo` — 光伏逆变器曲线：8 片 × 500 字节组包校验、断网补传、乱序重组与功率 retain（1440×900 扩展界面）**
 
 ![lazarus _1126_SolarDemo 1440x900](demos/screenshots/lazarus/_1126_SolarDemo_screen_small.jpg)
 
-**`_1127_AccessDemo` — 访客门禁：OnAuthenticate 放行 / 拒绝、空 ClientID 分配与欢迎配置 retain（1280×800 标准界面）**
+**`_1127_AccessDemo` — 访客门禁：OnAuthenticate 放行 / 拒绝、空 ClientID 分配与欢迎配置 retain（1180×760 标准界面）**
 
-![lazarus _1127_AccessDemo 1280x800](demos/screenshots/lazarus/_1127_AccessDemo_screen.jpg)
+![lazarus _1127_AccessDemo 1180x760](demos/screenshots/lazarus/_1127_AccessDemo_screen.jpg)
 
 **`_1127_AccessDemo` — 访客门禁：OnAuthenticate 放行 / 拒绝、空 ClientID 分配与欢迎配置 retain（1440×900 扩展界面）**
 
