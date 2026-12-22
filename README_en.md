@@ -1,5 +1,7 @@
 # Z-MQTT
 
+> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+
 > English version: [README_en.md](README_en.md) | 中文版: [README.md](README.md) | Demos: [demos/README_en.md](demos/README_en.md) | Documentation: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
 
 **Z-MQTT: a pure-Pascal, dual-compiler (Delphi / FPC) library that implements MQTT 3.1 / 3.1.1 / 5.0 with the client and broker in one place. The broker has been measured with 100,000 live connections on a single machine on three platforms — it is a 100k-connection MQTT server verified by real runs; one broker serves MQTT 3.1, 3.1.1 and 5.0 clients at the same time and lets them interoperate; one source tree is verified on Windows (IOCP), Linux / Android (epoll) and FreeBSD / macOS (kqueue); ships with 54 Delphi / Lazarus GUI demo projects (27 scenarios × 2 frameworks) and 108 real UI screenshots; MIT.**
@@ -694,10 +696,12 @@ Classified by source files:
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and an average of 1.5 failed attempts (1 success + 1.5 failed retries = 2.5 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
 
 - Source size: about 1,788,310 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 22,353,875 input tokens, about 8,941,550 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥443 ($62.34)
-- Claude (Claude Sonnet 5.5/5.6): about ¥952 ($134)
-- GPT (GPT-6.2 Sol): about ¥952 ($134)
+- Estimated token consumption: about 35,766,200 input tokens, about 14,306,480 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥708 ($99.74)
+- Claude (Claude Sonnet 5.5/5.6): about ¥1,524 ($215)
+- GPT (GPT-6.2 Sol): about ¥1,524 ($215)
