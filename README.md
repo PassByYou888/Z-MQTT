@@ -8,6 +8,8 @@
 
 > **作者的话**：Pascal 生态里缺一个不靠外部 DLL、不挑编译器、能直接扛生产级连接数的 MQTT 实现。Z-MQTT 用十个单元把 MQTT 3.1 / 3.1.1 / 5.0 的报文编解码、主题路由、会话与投递语义、四套操作系统网络后端、客户端状态机和多 worker Broker 全部写成纯 Pascal，Delphi 与 FPC 用同一套源码编译。它不是演示级玩具：**Broker 单机 10 万连接在 Windows 11、Debian 13.5、FreeBSD 15.1 上全部实测通过**，10 万路扇出 200 万条投递 `dropped=0`，30 分钟长稳无掉线；**同一个 Broker 同时服务 MQTT 3.1、3.1.1、5.0 客户端，3×3 互通矩阵与老新版本混装现场都有实测 demo**；43 项库级断言在十组「编译器 × 平台」组合上全过。MIT 开源，欢迎直接拿去用、改、压、集成。
 
+---
+
 ## 你现在在哪
 
 第一次打开这个仓库，可以按下面的顺序往下看：
@@ -21,6 +23,8 @@
 7. **[全部 Demo 界面截图](#全部-demo-界面截图)** — 108 张真实界面截图全部放在本文末尾（54 个工程 × 标准 / 扩展两档尺寸），读完正文可以直接滑到最后看图。
 
 想单独看 demo 清单和构建方法，去 [demos/README.md](demos/README.md)；想读母体技术笔记，去 [docs/README.md](docs/README.md)；想让 AI 代理快速建立索引，把 [llms.txt](llms.txt) 交给它。
+
+---
 
 ## 这个仓库有什么用
 
@@ -43,6 +47,8 @@
 ### 界面截图
 
 108 张真实 demo 界面截图已经统一放在本文末尾的 [全部 Demo 界面截图](#全部-demo-界面截图)。正文只保留说明，不影响阅读；看完功能后直接滑到文末，就能看到每一项能力对应的实际界面。
+
+---
 
 ## 实测规模
 
@@ -72,6 +78,8 @@
 - **IOCP**：4,924 conn/s、22,831 msg/s、PING 344 ms。
 - **旧 WSAPoll**：2,601 conn/s、15,601 msg/s、PING 703 ms。
 
+---
+
 ## 协议互通：3.1 / 3.1.1 / 5.0 同 Broker 同时服务
 
 Z-MQTT 的一个 Broker 可以同时接受 MQTT 3.1、3.1.1、5.0 三种主流协议版本的客户端连接，并在它们之间直接收发互通——不需要按版本拆成多个服务，也不要求旧设备升级。
@@ -92,6 +100,8 @@ flowchart LR
 - **跨版本通用能力**：`$share/<group>/<filter>` 共享订阅在 3.1.1 下同样生效；中文主题、emoji 与跨 CP936 字节往返对所有版本一致。
 - **口径说明**：以上互通实测覆盖本库客户端之间的 3.1 / 3.1.1 / 5.0 组合；仓库没有与第三方服务器（如 EMQX、Mosquitto）做互操作实测，客户端按标准协议连接它们属于常规使用场景。
 
+---
+
 ## 协议与能力覆盖
 
 - **MQTT 3.1 / 3.1.1 / 5.0 报文**（`Z.MQTT.Packet`、`Z.MQTT.Buffer`）：14 种报文完整编解码；5.0 属性表、原因码、主题别名；分片、粘包、超限与恶意帧防护。
@@ -108,6 +118,8 @@ flowchart LR
 - `Disconnect` **不发**遗嘱；要触发自己的遗嘱用 `AbortConnection`。
 - `Options.Will` 只在 `Connect` 之前设置才有效。
 - 5.0 保会话要 `CleanStart=False` **且** `SessionExpiryInterval>0`；3.1.1 只看 `CleanSession`。
+
+---
 
 ## 仓库结构与使用
 
@@ -169,6 +181,8 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`、`dep/` 与 `lazarus/Common`；Delphi 的 `.dproj` 按约定不写库搜索路径（`emitpaths = off`），请使用 Delphi 全局 Library path 或上面的 `DCC_UnitSearchPath` 环境变量（`demos\delphi\kit` 是 Delphi demo 的共享辅助单元目录）。更多细节见 [`demos/README.md`](demos/README.md)。
 
+---
+
 ## 项目状态与边界
 
 - **本轮整理与编译验证（2026-12-20，Windows x64）**：
@@ -190,15 +204,7 @@ Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`、`dep/` 与 `laz
   8. 未验证：iOS 打包运行、Android 真机（`.so` 能出、模拟器上跑过功能）、Linux ARMv7 的 10 万连接（仅 1000 连接实测）、macOS 10 万连接。
 - **跨平台与依赖边界**：已完成实测的目标见上文「实测规模」；`docs/kb/10_构建与移植.md` 记录了十组编译命令行与五个移植陷阱。
 
-## 相关项目：Z 系 Pascal 组件
-
-Z-MQTT 与以下同作者仓库**没有代码依赖**，可以各自单独使用，只是在技术与工具链上同属 Z 系 Pascal 体系：
-
-- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)**（本仓库）—— 纯 Pascal MQTT 3.1 / 3.1.1 / 5.0 客户端与 Broker，单机 10 万连接实测通过。
-- **[zCore](https://github.com/PassByYou888/zCore)** —— Z 系基础库（本仓库 `dep/` 已随附所需闭包，无需单独安装）。
-- **[Z-PasMake](https://github.com/PassByYou888/Z-PasMake)** —— `pmmake`：脚本驱动的 Lazarus / FPC `.lpi` 与 Delphi `.dproj` 工程生成与构建驱动，本仓库 `demos/pmmake.pms` 即使用它。
-- **[Z-H264](https://github.com/PassByYou888/Z-H264)** —— 纯 Pascal H.264 编解码库，同属 Z 系独立组件仓库。
-- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** —— 纯 Pascal MiniAudio 音频栈，同属 Z 系独立组件仓库。
+---
 
 ## 算法、著作权与专利说明
 
@@ -209,6 +215,8 @@ Z-MQTT 与以下同作者仓库**没有代码依赖**，可以各自单独使用
 - **名称与标识**：`Z-MQTT`、`Z.MQTT`、`MQTT` 等名称仅用于说明来源或协议兼容性，不代表 OASIS、IBM、Eclipse、EMQX、Mosquitto 或任何组织的官方认证、赞助或背书。
 - **无担保**：本项目按“现状”提供，不提供任何明示或暗示担保，使用风险由使用者自行承担，详见 [`LICENSE`](LICENSE)。
 
+---
+
 ## 版权与授权协议
 
 本仓库的 MQTT 协议栈源码、演示、整理与文档由老张（PassByYou888）编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时需保留版权声明与许可声明以及下述第三方归属。
@@ -217,15 +225,50 @@ Z-MQTT 与以下同作者仓库**没有代码依赖**，可以各自单独使用
 
 本仓库按“现状”提供，不附带专利或权利无瑕疵担保；MQTT 协议实现仅涉及公开规范，不包含任何标准专利许可。
 
-## 关于作者
+---
 
-**老张（GitHub：PassByYou888）**
+## 相关项目：Z 系 Pascal 组件
 
-Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区补上一套不依赖外部 DLL、Delphi 与 FPC 都能编译、真正扛得住 10 万级连接、而且多版本协议客户端能混在一个 Broker 上互通的纯 Pascal MQTT 客户端与 Broker。
+Z-MQTT 与以下同作者仓库**没有代码依赖**，可以各自单独使用，只是在技术与工具链上同属 Z 系 Pascal 体系：
 
-欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
+- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)**（本仓库）—— 纯 Pascal MQTT 3.1 / 3.1.1 / 5.0 客户端与 Broker，单机 10 万连接实测通过。
+- **[zCore](https://github.com/PassByYou888/zCore)** —— Z 系基础库（本仓库 `dep/` 已随附所需闭包，无需单独安装）。
+- **[Z-PasMake](https://github.com/PassByYou888/Z-PasMake)** —— `pmmake`：脚本驱动的 Lazarus / FPC `.lpi` 与 Delphi `.dproj` 工程生成与构建驱动，本仓库 `demos/pmmake.pms` 即使用它。
+- **[Z-H264](https://github.com/PassByYou888/Z-H264)** —— 纯 Pascal H.264 编解码库，同属 Z 系独立组件仓库。
+- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** —— 纯 Pascal MiniAudio 音频栈，同属 Z 系独立组件仓库。
 
-**2026**，按个人需要持续维护；不承诺产品级 SLA。
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 协议与消息体系（S18）
+- 基础库体系（S01）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：150,648 行
+- 物理行：190,463 行
+- 代码文件：203 个
+- 语言构成：Pascal 150,648 行（100.0%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 1,788,310 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 35,766,200 tokens、输出约 14,306,480 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥708（$99.74）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥1,524（$215）
+- GPT（GPT-6.2 Sol）：约 ¥1,524（$215）
 
 ---
 
@@ -679,31 +722,12 @@ Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区�
 
 ---
 
-## 技术体系构成
+## 关于作者
 
-按项目源码文件归类：
+**老张（GitHub：PassByYou888）**
 
-- 协议与消息体系（S18）
-- 基础库体系（S01）
+Z 系基础库与工具链的作者。做这个项目是为了给 Pascal 社区补上一套不依赖外部 DLL、Delphi 与 FPC 都能编译、真正扛得住 10 万级连接、而且多版本协议客户端能混在一个 Broker 上互通的纯 Pascal MQTT 客户端与 Broker。
 
-## 代码量统计
+欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
 
-- 代码行（非空、非注释）：150,648 行
-- 物理行：190,463 行
-- 代码文件：203 个
-- 语言构成：Pascal 150,648 行（100.0%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 1,788,310 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 35,766,200 tokens、输出约 14,306,480 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥708（$99.74）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥1,524（$215）
-- GPT（GPT-6.2 Sol）：约 ¥1,524（$215）
+**2026**，按个人需要持续维护；不承诺产品级 SLA。

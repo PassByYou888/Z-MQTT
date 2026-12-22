@@ -8,6 +8,8 @@
 
 > **A word from the author**: the Pascal ecosystem lacks an MQTT implementation that needs no external DLL, is not tied to one compiler, and can carry production-grade connection counts. Z-MQTT uses ten units to write the MQTT 3.1 / 3.1.1 / 5.0 packet codec, topic routing, session and delivery semantics, four native OS networking backends, the client state machine and the multi-worker broker in pure Pascal; Delphi and FPC compile the very same source. It is not a toy: **the broker carried 100,000 connections on each of Windows 11, Debian 13.5 and FreeBSD 15.1**, 100,000-way fan-out delivered 2,000,000 messages with `dropped=0`, and a 30-minute soak kept every connection alive; **one broker serves MQTT 3.1, 3.1.1 and 5.0 clients simultaneously, with measured demos for the 3×3 interop matrix and a mixed old/new deployment**; 43 library-level assertions pass on ten compiler × platform targets. MIT licensed — use it, modify it, stress it, integrate it.
 
+---
+
 ## Where to start
 
 1. **[What this repository gives you](#what-this-repository-gives-you)** — what is inside, what it does, who it is for.
@@ -19,6 +21,8 @@
 7. **[All demo screenshots](#all-demo-screenshots)** — all 108 real UI screenshots are placed at the very end of this file (54 projects × standard / extended size).
 
 For the demo list and build steps see [demos/README_en.md](demos/README_en.md); for the original technical notes see [docs/README_en.md](docs/README_en.md); give [llms.txt](llms.txt) to an AI agent for a structured index.
+
+---
 
 ## What this repository gives you
 
@@ -41,6 +45,8 @@ For the demo list and build steps see [demos/README_en.md](demos/README_en.md); 
 ### Screenshots
 
 All 108 real demo screenshots live at the end of this file in [All demo screenshots](#all-demo-screenshots). The body text stays clean; scroll to the bottom after reading to see the actual UI behind every capability.
+
+---
 
 ## Measured scale
 
@@ -70,6 +76,8 @@ All numbers come from the original engineering records (`docs/kb/09`, `docs/kb/1
 - **IOCP**: 4,924 conn/s, 22,831 msg/s, PING 344 ms.
 - **Old WSAPoll**: 2,601 conn/s, 15,601 msg/s, PING 703 ms.
 
+---
+
 ## Protocol interoperability: 3.1 / 3.1.1 / 5.0 on one broker
 
 One Z-MQTT broker accepts MQTT 3.1, 3.1.1 and 5.0 clients at the same time and passes messages between them directly — no separate servers per version, and no need to upgrade legacy devices.
@@ -90,6 +98,8 @@ flowchart LR
 - **Capabilities shared across versions**: `$share/<group>/<filter>` shared subscriptions work under 3.1.1 as well; Chinese topics, emoji and byte-exact CP936 round trips behave the same on every version.
 - **Scope note**: the interoperability runs above cover 3.1 / 3.1.1 / 5.0 combinations among clients of this library; the repository has no measured interoperability runs against third-party servers (such as EMQX or Mosquitto) — connecting to them as a standards-compliant client is a normal usage scenario.
 
+---
+
 ## Protocol and capability coverage
 
 - **MQTT 3.1 / 3.1.1 / 5.0 packets** (`Z.MQTT.Packet`, `Z.MQTT.Buffer`): complete codec for 14 packet types; 5.0 property table, reason codes, topic aliases; protection against fragmentation, coalesced frames, overlong fields and malformed frames.
@@ -106,6 +116,8 @@ Three semantics that are easiest to get wrong (full details in `docs/Z.MQTT.md` 
 - `Disconnect` does **not** send the will; use `AbortConnection` to trigger your own will.
 - `Options.Will` is only honoured when set before `Connect`.
 - MQTT 5.0 session retention needs **both** `CleanStart=False` **and** `SessionExpiryInterval>0`; 3.1.1 only looks at `CleanSession`.
+
+---
 
 ## Repository layout and usage
 
@@ -167,6 +179,8 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 Lazarus `.lpi` files embed relative `OtherUnitFiles` pointing at `src/`, `dep/` and `lazarus/Common`. Delphi `.dproj` files intentionally carry no unit search paths (`emitpaths = off`): use the Delphi global Library path or the `DCC_UnitSearchPath` environment variable above (`demos\delphi\kit` holds the shared Delphi demo helper unit). See [`demos/README_en.md`](demos/README_en.md) for more.
 
+---
+
 ## Project status and boundaries
 
 - **This packaging and compilation verification round (2026-12-20, Windows x64)**:
@@ -188,15 +202,7 @@ Lazarus `.lpi` files embed relative `OtherUnitFiles` pointing at `src/`, `dep/` 
   8. Not verified: iOS packaging, real Android hardware (the `.so` builds and emulator functionality was tested), 100k connections on Linux ARMv7 (only 1,000 connections measured), 100k on macOS.
 - **Cross-platform and dependency boundary**: measured targets are listed above under "Measured scale"; `docs/kb/10_构建与移植.md` records the ten build command lines and five porting pitfalls.
 
-## Related projects: the Z Pascal family
-
-Z-MQTT has **no code dependency** on the following repositories by the same author; each can be used on its own and they belong to the same Z Pascal family of technology and tooling:
-
-- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)** (this repository) — pure-Pascal MQTT 3.1 / 3.1.1 / 5.0 client and broker, measured at 100,000 connections on a single machine.
-- **[zCore](https://github.com/PassByYou888/zCore)** — the Z base library (the required closure is bundled in `dep/`, nothing to install).
-- **[Z-Pas-Make](https://github.com/PassByYou888/Z-PasMake)** — `pmmake`: script-driven generator and build driver for Lazarus / FPC `.lpi` and Delphi `.dproj`; `demos/pmmake.pms` uses it.
-- **[Z-H264](https://github.com/PassByYou888/Z-H264)** — pure-Pascal H.264 codec, a sibling Z-family component repository.
-- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — pure-Pascal MiniAudio audio stack, a sibling Z-family component repository.
+---
 
 ## Algorithms, copyright and patents
 
@@ -207,6 +213,8 @@ Z-MQTT has **no code dependency** on the following repositories by the same auth
 - **Names and marks**: `Z-MQTT`, `Z.MQTT` and `MQTT` are used only to describe origin or protocol compatibility and do not imply endorsement, sponsorship or certification by OASIS, IBM, Eclipse, EMQX, Mosquitto or any other organization.
 - **No warranty**: provided "as is", without any express or implied warranty; use at your own risk. See [`LICENSE`](LICENSE).
 
+---
+
 ## Copyright and license
 
 The MQTT stack source, demos, packaging and documentation in this repository were written by Lao Zhang (PassByYou888) and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notices together with the third-party attributions below when redistributing.
@@ -215,15 +223,50 @@ The Z foundation closure bundled in `dep/` is not entirely original to the autho
 
 This project is provided "as is", without patent or title warranties; the MQTT protocol implementation covers public specifications and grants no standard-patent license.
 
-## About the author
+---
 
-**老张 (GitHub: PassByYou888)**
+## Related projects: the Z Pascal family
 
-Author of the Z base library and toolchain. This project brings the Pascal community a pure-Pascal MQTT client and broker that needs no external DLL, compiles under both Delphi and FPC, truly carries 100k-class connections, and lets clients on multiple protocol versions interoperate on one broker.
+Z-MQTT has **no code dependency** on the following repositories by the same author; each can be used on its own and they belong to the same Z Pascal family of technology and tooling:
 
-Issues, PRs and direct integration are welcome. Please compile and verify against your own scenario before adopting it.
+- **[Z-MQTT](https://github.com/PassByYou888/Z-MQTT)** (this repository) — pure-Pascal MQTT 3.1 / 3.1.1 / 5.0 client and broker, measured at 100,000 connections on a single machine.
+- **[zCore](https://github.com/PassByYou888/zCore)** — the Z base library (the required closure is bundled in `dep/`, nothing to install).
+- **[Z-Pas-Make](https://github.com/PassByYou888/Z-PasMake)** — `pmmake`: script-driven generator and build driver for Lazarus / FPC `.lpi` and Delphi `.dproj`; `demos/pmmake.pms` uses it.
+- **[Z-H264](https://github.com/PassByYou888/Z-H264)** — pure-Pascal H.264 codec, a sibling Z-family component repository.
+- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — pure-Pascal MiniAudio audio stack, a sibling Z-family component repository.
 
-**2026**, maintained as needed; no production SLA.
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Protocol & Messaging (S18)
+- Core Library (S01)
+
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 150,648
+- Physical lines: 190,463
+- Code files: 203
+- Language breakdown: Pascal 150,648 (100.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 1,788,310 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 35,766,200 input tokens, about 14,306,480 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥708 ($99.74)
+- Claude (Claude Sonnet 5.5/5.6): about ¥1,524 ($215)
+- GPT (GPT-6.2 Sol): about ¥1,524 ($215)
 
 ---
 
@@ -677,31 +720,12 @@ The 108 screenshots below cover all 54 Delphi / Lazarus demo projects: two per d
 
 ---
 
-## Technology Systems
+## About the author
 
-Classified by source files:
+**老张 (GitHub: PassByYou888)**
 
-- Protocol & Messaging (S18)
-- Core Library (S01)
+Author of the Z base library and toolchain. This project brings the Pascal community a pure-Pascal MQTT client and broker that needs no external DLL, compiles under both Delphi and FPC, truly carries 100k-class connections, and lets clients on multiple protocol versions interoperate on one broker.
 
-## Code Statistics
+Issues, PRs and direct integration are welcome. Please compile and verify against your own scenario before adopting it.
 
-- Code lines (non-empty, non-comment): 150,648
-- Physical lines: 190,463
-- Code files: 203
-- Language breakdown: Pascal 150,648 (100.0%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 1,788,310 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 35,766,200 input tokens, about 14,306,480 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥708 ($99.74)
-- Claude (Claude Sonnet 5.5/5.6): about ¥1,524 ($215)
-- GPT (GPT-6.2 Sol): about ¥1,524 ($215)
+**2026**, maintained as needed; no production SLA.
