@@ -672,3 +672,20 @@ The 108 screenshots below cover all 54 Delphi / Lazarus demo projects: two per d
 **`_1127_AccessDemo` — Visitor access control: OnAuthenticate allow / deny, empty ClientID assignment and retained welcome config (extended 1440×900 UI)**
 
 ![lazarus _1127_AccessDemo 1440x900](demos/screenshots/lazarus/_1127_AccessDemo_screen_small.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Protocol & Messaging (S18)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 150,648
+- Physical lines: 190,463
+- Code files: 203
+- Language breakdown: Pascal 150,648 (100.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
