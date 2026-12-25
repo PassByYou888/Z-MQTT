@@ -2,10 +2,9 @@
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/mqtt.html](https://zpascal.net/capability/mqtt.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/Z-MQTT/issues)
 
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
-
-> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md) | 演示工程：[demos/README.md](demos/README.md) | 技术文档：[docs/README.md](docs/README.md) | LLM 索引：[llms.txt](llms.txt)
 
 **Z-MQTT：纯 Pascal、双编译器（Delphi / FPC）的 MQTT 3.1 / 3.1.1 / 5.0 客户端与 Broker 同库实现。Broker 单机 100,000 连接在 Windows、Linux、FreeBSD 三个平台全部实测通过——它是实测通过的 10 万连接 MQTT 服务器；同一个 Broker 同时服务 MQTT 3.1、3.1.1、5.0 三种主流协议版本的客户端并互通；同一份源码在 Windows（IOCP）、Linux / Android（epoll）、FreeBSD / macOS（kqueue）上真实验证；附带 54 个 Delphi / Lazarus 界面演示工程（27 个场景 × 双框架）与 108 张真实界面截图；MIT。**
 
