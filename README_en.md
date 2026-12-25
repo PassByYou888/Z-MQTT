@@ -1,8 +1,10 @@
 # Z-MQTT
 
-> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/mqtt.html](https://zpascal.net/capability/mqtt.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/Z-MQTT/issues)
 
-> English version: [README_en.md](README_en.md) | Chinese version: [README.md](README.md) | Demos: [demos/README_en.md](demos/README_en.md) | Documentation: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
+> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 **Z-MQTT: a pure-Pascal, dual-compiler (Delphi / FPC) library that implements MQTT 3.1 / 3.1.1 / 5.0 with the client and broker in one place. The broker has been measured with 100,000 live connections on a single machine on three platforms — it is a 100k-connection MQTT server verified by real runs; one broker serves MQTT 3.1, 3.1.1 and 5.0 clients at the same time and lets them interoperate; one source tree is verified on Windows (IOCP), Linux / Android (epoll) and FreeBSD / macOS (kqueue); ships with 54 Delphi / Lazarus GUI demo projects (27 scenarios × 2 frameworks) and 108 real UI screenshots; MIT.**
 
