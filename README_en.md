@@ -2,7 +2,7 @@
 
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
-> English version: [README_en.md](README_en.md) | 中文版: [README.md](README.md) | Demos: [demos/README_en.md](demos/README_en.md) | Documentation: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
+> English version: [README_en.md](README_en.md) | Chinese version: [README.md](README.md) | Demos: [demos/README_en.md](demos/README_en.md) | Documentation: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
 
 **Z-MQTT: a pure-Pascal, dual-compiler (Delphi / FPC) library that implements MQTT 3.1 / 3.1.1 / 5.0 with the client and broker in one place. The broker has been measured with 100,000 live connections on a single machine on three platforms — it is a 100k-connection MQTT server verified by real runs; one broker serves MQTT 3.1, 3.1.1 and 5.0 clients at the same time and lets them interoperate; one source tree is verified on Windows (IOCP), Linux / Android (epoll) and FreeBSD / macOS (kqueue); ships with 54 Delphi / Lazarus GUI demo projects (27 scenarios × 2 frameworks) and 108 real UI screenshots; MIT.**
 
@@ -208,7 +208,7 @@ Lazarus `.lpi` files embed relative `OtherUnitFiles` pointing at `src/`, `dep/` 
 
 > This section is not legal advice. Consult a qualified lawyer for commercial use in your jurisdiction.
 
-- **Copyright and license**: the library code, demo collection, packaging and documentation in this repository are released under the MIT license in the root [`LICENSE`](LICENSE) (Copyright (c) 2026 老张). Redistributions must keep the copyright and license notice.
+- **Copyright and license**: the library code, demo collection, packaging and documentation in this repository are released under the MIT license in the root [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Redistributions must keep the copyright and license notice.
 - **Protocol and standards**: the repository implements MQTT 3.1 / 3.1.1 / 5.0 (public OASIS standards; early 3.1 originated at IBM). It does not include the specification texts, only the implementation code and constant tables needed for interoperability, and gives no warranty of completeness, interoperability or compliance — refer to the specifications themselves.
 - **Names and marks**: `Z-MQTT`, `Z.MQTT` and `MQTT` are used only to describe origin or protocol compatibility and do not imply endorsement, sponsorship or certification by OASIS, IBM, Eclipse, EMQX, Mosquitto or any other organization.
 - **No warranty**: provided "as is", without any express or implied warranty; use at your own risk. See [`LICENSE`](LICENSE).
@@ -722,7 +722,7 @@ The 108 screenshots below cover all 54 Delphi / Lazarus demo projects: two per d
 
 ## About the author
 
-**老张 (GitHub: PassByYou888)**
+**Lao Zhang (GitHub: PassByYou888)**
 
 Author of the Z base library and toolchain. This project brings the Pascal community a pure-Pascal MQTT client and broker that needs no external DLL, compiles under both Delphi and FPC, truly carries 100k-class connections, and lets clients on multiple protocol versions interoperate on one broker.
 
