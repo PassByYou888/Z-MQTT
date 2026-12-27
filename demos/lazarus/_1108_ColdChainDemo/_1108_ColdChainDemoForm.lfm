@@ -7,6 +7,7 @@ object FormCold: TFormCold
   Color = 15790320
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Constraints.MinHeight = 760
@@ -35,6 +36,7 @@ object FormCold: TFormCold
       Caption = 'Z.MQTT 冷链温控监测台'
       Font.Color = clWindowText
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormCold: TFormCold
       Caption = '场景：冷柜温控上报 → 断网补传 → 越限告警 → QoS0 丢数对照'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -60,6 +63,7 @@ object FormCold: TFormCold
       Caption = '协议版本'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -101,6 +105,7 @@ object FormCold: TFormCold
         Caption = '收到读数'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -113,6 +118,7 @@ object FormCold: TFormCold
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -135,6 +141,7 @@ object FormCold: TFormCold
         Caption = '断网补传'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -147,6 +154,7 @@ object FormCold: TFormCold
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -169,6 +177,7 @@ object FormCold: TFormCold
         Caption = 'QoS0 丢弃'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -181,6 +190,7 @@ object FormCold: TFormCold
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -203,6 +213,7 @@ object FormCold: TFormCold
         Caption = '会话保留'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -215,6 +226,7 @@ object FormCold: TFormCold
         Caption = '-'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -283,6 +295,7 @@ object FormCold: TFormCold
       Caption = '未启动'
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -316,6 +329,7 @@ object FormCold: TFormCold
         Caption = '场景说明'
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -328,6 +342,7 @@ object FormCold: TFormCold
         Caption = '冷柜数量'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -341,6 +356,7 @@ object FormCold: TFormCold
         Caption = 'QoS1 + 会话保留是冷链数据不丢的根本；QoS0 只适合看现场瞬时值。'
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -356,6 +372,7 @@ object FormCold: TFormCold
         Color = clWhite
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         Lines.Strings = (
@@ -418,6 +435,7 @@ object FormCold: TFormCold
           Caption = '四步结果'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -457,6 +475,7 @@ object FormCold: TFormCold
           Caption = '日志'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -470,6 +489,7 @@ object FormCold: TFormCold
           Color = 16448250
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

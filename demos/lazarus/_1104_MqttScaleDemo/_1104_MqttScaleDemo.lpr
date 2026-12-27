@@ -16,6 +16,7 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1104_MqttScaleDemoForm in '_1104_MqttScaleDemoForm.pas' {FormScale};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
@@ -23,6 +24,8 @@ var
 begin
   TraceInit(ParamStr(1));
   Trace('app: initialize');
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1104 scale bench';
   Notifier := TAppExceptionSink.Create;

@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1125_BoilerDemoForm in '_1125_BoilerDemoForm.pas' {TFormBoiler};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1125 - Boiler Pressure Interlock';
   Application.OnException := @Notifier.HandleException;

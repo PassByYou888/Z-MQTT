@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1111_ChargeDemoForm in '_1111_ChargeDemoForm.pas' {FormCharge};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1111 - EV Charging Billing';
   Application.OnException := @Notifier.HandleException;

@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1115_PowerDemoForm in '_1115_PowerDemoForm.pas' {TFormPower};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1115 - Power Cabinet Control';
   Application.OnException := @Notifier.HandleException;

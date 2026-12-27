@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1118_FleetDemoForm in '_1118_FleetDemoForm.pas' {TFormFleet};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1118 - Fleet GPS and Events';
   Application.OnException := @Notifier.HandleException;

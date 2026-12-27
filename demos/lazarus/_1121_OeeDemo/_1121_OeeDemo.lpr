@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1121_OeeDemoForm in '_1121_OeeDemoForm.pas' {TFormOee};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1121 - Line OEE Request Reply';
   Application.OnException := @Notifier.HandleException;

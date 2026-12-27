@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1117_GreenDemoForm in '_1117_GreenDemoForm.pas' {TFormGreen};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1117 - Greenhouse Duty Rota';
   Application.OnException := @Notifier.HandleException;

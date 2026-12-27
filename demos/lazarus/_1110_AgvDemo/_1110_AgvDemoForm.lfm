@@ -7,6 +7,7 @@ object FormAgv: TFormAgv
   Color = 15790320
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Constraints.MinHeight = 760
@@ -35,6 +36,7 @@ object FormAgv: TFormAgv
       Caption = 'Z.MQTT 仓储 AGV 调度台'
       Font.Color = clWindowText
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormAgv: TFormAgv
       Caption = '场景：车队通配符订阅 → 遗嘱告警 → QoS2 幂等指令 → QoS0/QoS1 分级'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -60,6 +63,7 @@ object FormAgv: TFormAgv
       Caption = '协议版本'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -101,6 +105,7 @@ object FormAgv: TFormAgv
         Caption = '车队状态'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -113,6 +118,7 @@ object FormAgv: TFormAgv
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -135,6 +141,7 @@ object FormAgv: TFormAgv
         Caption = '遗嘱告警'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -147,6 +154,7 @@ object FormAgv: TFormAgv
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -169,6 +177,7 @@ object FormAgv: TFormAgv
         Caption = '指令执行'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -181,6 +190,7 @@ object FormAgv: TFormAgv
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -203,6 +213,7 @@ object FormAgv: TFormAgv
         Caption = '补发条数'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -215,6 +226,7 @@ object FormAgv: TFormAgv
         Caption = '-'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -283,6 +295,7 @@ object FormAgv: TFormAgv
       Caption = '未启动'
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -316,6 +329,7 @@ object FormAgv: TFormAgv
         Caption = '场景说明'
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -328,6 +342,7 @@ object FormAgv: TFormAgv
         Caption = 'AGV 数量'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -341,6 +356,7 @@ object FormAgv: TFormAgv
         Caption = '通配符订阅让 WMS 一条过滤看全队；遗嘱让掉线立刻可见；QoS2 保证指令不重。'
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -356,6 +372,7 @@ object FormAgv: TFormAgv
         Color = clWhite
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         Lines.Strings = (
@@ -420,6 +437,7 @@ object FormAgv: TFormAgv
           Caption = '四步结果'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -459,6 +477,7 @@ object FormAgv: TFormAgv
           Caption = '日志'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -472,6 +491,7 @@ object FormAgv: TFormAgv
           Color = 16448250
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

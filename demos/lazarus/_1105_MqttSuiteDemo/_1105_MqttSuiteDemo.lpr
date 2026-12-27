@@ -17,6 +17,7 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1105_MqttSuiteDemoForm in '_1105_MqttSuiteDemoForm.pas' {FormSuite};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
@@ -24,6 +25,8 @@ var
 begin
   TraceInit(ParamStr(1));
   Trace('app: initialize');
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1105 feature suite';
   Notifier := TAppExceptionSink.Create;

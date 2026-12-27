@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1127_AccessDemoForm in '_1127_AccessDemoForm.pas' {TFormAccess};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1127 - Visitor Access Badges';
   Application.OnException := @Notifier.HandleException;

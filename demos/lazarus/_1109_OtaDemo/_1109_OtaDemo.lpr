@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1109_OtaDemoForm in '_1109_OtaDemoForm.pas' {FormOta};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1109 - OTA Firmware Rollout';
   Application.OnException := @Notifier.HandleException;

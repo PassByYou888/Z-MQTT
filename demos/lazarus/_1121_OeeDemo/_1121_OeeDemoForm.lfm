@@ -7,6 +7,7 @@ object FormOee: TFormOee
   Color = 15790320
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Constraints.MinHeight = 760
@@ -34,6 +35,7 @@ object FormOee: TFormOee
       Caption = 'MQTT 1121 产线 OEE 请求响应'
       Font.Color = clWindowText
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -48,6 +50,7 @@ object FormOee: TFormOee
       Caption = '行业：离散制造 / 痛点：看板要的是这条线的答案，响应必须与请求配对，重复响应不能重复计数'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -63,6 +66,7 @@ object FormOee: TFormOee
       Caption = '协议版本'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -104,6 +108,7 @@ object FormOee: TFormOee
         Caption = '常规帧'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -116,6 +121,7 @@ object FormOee: TFormOee
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -138,6 +144,7 @@ object FormOee: TFormOee
         Caption = '积压帧'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -150,6 +157,7 @@ object FormOee: TFormOee
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -172,6 +180,7 @@ object FormOee: TFormOee
         Caption = '补传帧'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -184,6 +193,7 @@ object FormOee: TFormOee
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -206,6 +216,7 @@ object FormOee: TFormOee
         Caption = '危急值'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -218,6 +229,7 @@ object FormOee: TFormOee
         Caption = '-'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -286,6 +298,7 @@ object FormOee: TFormOee
       Caption = '未启动'
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -319,6 +332,7 @@ object FormOee: TFormOee
         Caption = '场景说明'
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -333,6 +347,7 @@ object FormOee: TFormOee
         Color = clWhite
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -349,6 +364,7 @@ object FormOee: TFormOee
         Caption = '点击路径'
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -364,6 +380,7 @@ object FormOee: TFormOee
         Color = clWhite
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -401,6 +418,7 @@ object FormOee: TFormOee
           Caption = '四步结果'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -440,6 +458,7 @@ object FormOee: TFormOee
           Caption = '日志'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -453,6 +472,7 @@ object FormOee: TFormOee
           Color = 16448250
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

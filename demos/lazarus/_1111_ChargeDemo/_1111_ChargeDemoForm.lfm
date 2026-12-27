@@ -7,6 +7,7 @@ object FormCharge: TFormCharge
   Color = 15790320
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Constraints.MinHeight = 760
@@ -35,6 +36,7 @@ object FormCharge: TFormCharge
       Caption = 'Z.MQTT 充电桩计费台'
       Font.Color = clWindowText
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormCharge: TFormCharge
       Caption = '场景：电表帧计量 → 断网补账 → retain 电价 → QoS0 遥测对照'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -60,6 +63,7 @@ object FormCharge: TFormCharge
       Caption = '协议版本'
       Font.Color = 7105644
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -101,6 +105,7 @@ object FormCharge: TFormCharge
         Caption = '充电桩'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -113,6 +118,7 @@ object FormCharge: TFormCharge
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -135,6 +141,7 @@ object FormCharge: TFormCharge
         Caption = '计量帧'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -147,6 +154,7 @@ object FormCharge: TFormCharge
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -169,6 +177,7 @@ object FormCharge: TFormCharge
         Caption = '补账帧'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -181,6 +190,7 @@ object FormCharge: TFormCharge
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -203,6 +213,7 @@ object FormCharge: TFormCharge
         Caption = '丢帧 QoS0'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -215,6 +226,7 @@ object FormCharge: TFormCharge
         Caption = '-'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -283,6 +295,7 @@ object FormCharge: TFormCharge
       Caption = '未启动'
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -316,6 +329,7 @@ object FormCharge: TFormCharge
         Caption = '场景说明'
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -328,6 +342,7 @@ object FormCharge: TFormCharge
         Caption = '充电桩数量'
         Font.Color = 7105644
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -341,6 +356,7 @@ object FormCharge: TFormCharge
         Caption = 'QoS1 + 会话保留让每一帧电表数据都能补账；电价用 retain 保存，新桩上线即取当前价。'
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -356,6 +372,7 @@ object FormCharge: TFormCharge
         Color = clWhite
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         Lines.Strings = (
@@ -419,6 +436,7 @@ object FormCharge: TFormCharge
           Caption = '四步结果'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -458,6 +476,7 @@ object FormCharge: TFormCharge
           Caption = '日志'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -471,6 +490,7 @@ object FormCharge: TFormCharge
           Color = 16448250
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

@@ -7,6 +7,7 @@ object FormSession: TFormSession
   Color = 16053492
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -32,6 +33,7 @@ object FormSession: TFormSession
       Caption = 'Z.MQTT '#20250#35805#19982#31163#32447#38431#21015#21488
       Font.Color = 2105376
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -42,6 +44,7 @@ object FormSession: TFormSession
       Caption = #21516#19968#20010' ClientID '#36208#22235#27493#65306#24314#20250#35805' '#8594' '#31163#32447#22534#31215' '#8594' '#26029#32447#37325#36830#34917#21457' '#8594' CleanStart '#28165#31354#12290
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -55,6 +58,7 @@ object FormSession: TFormSession
       Caption = #21327#35758#29256#26412
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -68,6 +72,7 @@ object FormSession: TFormSession
       Style = csDropDownList
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -100,6 +105,7 @@ object FormSession: TFormSession
         Caption = #20250#35805#20445#30041
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -110,6 +116,7 @@ object FormSession: TFormSession
         Caption = '-'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -129,6 +136,7 @@ object FormSession: TFormSession
         Caption = #31163#32447#22534#31215
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -139,6 +147,7 @@ object FormSession: TFormSession
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -158,6 +167,7 @@ object FormSession: TFormSession
         Caption = #37325#36830#25910#21040
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -168,6 +178,7 @@ object FormSession: TFormSession
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -187,6 +198,7 @@ object FormSession: TFormSession
         Caption = #26399#26395#26465#25968
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -197,6 +209,7 @@ object FormSession: TFormSession
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -216,6 +229,7 @@ object FormSession: TFormSession
         Caption = #25253#25991' '#20837' / '#20986
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -226,6 +240,7 @@ object FormSession: TFormSession
         Caption = '0 / 0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -249,6 +264,7 @@ object FormSession: TFormSession
       Caption = #19968#38190#36305#23436#22235#27493
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -263,6 +279,7 @@ object FormSession: TFormSession
       Caption = #37325#32622#20250#35805
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -277,6 +294,7 @@ object FormSession: TFormSession
       Caption = #21551#21160#26381#21153#22120
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -292,6 +310,7 @@ object FormSession: TFormSession
       Enabled = False
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -313,6 +332,7 @@ object FormSession: TFormSession
       Caption = #26410#21551#21160
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -359,6 +379,7 @@ object FormSession: TFormSession
           Caption = #20250#35805#21442#25968
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -372,6 +393,7 @@ object FormSession: TFormSession
           Caption = 'ClientID'
           Font.Color = 6316128
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -385,6 +407,7 @@ object FormSession: TFormSession
           Caption = #20027#39064
           Font.Color = 6316128
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -398,6 +421,7 @@ object FormSession: TFormSession
           Caption = #31163#32447#26399#38388#25237#20960#26465
           Font.Color = 6316128
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -410,6 +434,7 @@ object FormSession: TFormSession
           Anchors = [akLeft, akTop, akRight]
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -424,6 +449,7 @@ object FormSession: TFormSession
           Anchors = [akLeft, akTop, akRight]
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -438,6 +464,7 @@ object FormSession: TFormSession
           Anchors = [akLeft, akTop, akRight]
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -453,6 +480,7 @@ object FormSession: TFormSession
           Caption = #37325#36830#26102' CleanStart'#65288#28165#31354#20250#35805#65289
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -468,6 +496,7 @@ object FormSession: TFormSession
           Caption = #22235#27493#29992#21516#19968#20010' ClientID'#65292#39564#35777#20250#35805#20445#30041#19982#31163#32447#34917#21457#12290'5.0 '#38656' Session Expiry > 0'#65288#26412#28436#31034' 3600 '#31186#65289#65307'3.1.1 '#26080#27492#23646#24615#65292'CleanSession=0 '#21363#38271#26399#20445#30041#12290
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
@@ -489,6 +518,7 @@ object FormSession: TFormSession
           Caption = #26085#24535
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -503,6 +533,7 @@ object FormSession: TFormSession
           Color = 16579836
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False
@@ -537,6 +568,7 @@ object FormSession: TFormSession
         EllipsisPosition = epEndEllipsis
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -555,6 +587,7 @@ object FormSession: TFormSession
         Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect]
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False

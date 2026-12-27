@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1120_SmokeDemoForm in '_1120_SmokeDemoForm.pas' {TFormSmoke};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1120 - Smoke Detector Estate';
   Application.OnException := @Notifier.HandleException;

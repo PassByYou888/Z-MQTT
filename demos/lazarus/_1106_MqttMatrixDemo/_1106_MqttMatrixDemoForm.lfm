@@ -7,6 +7,7 @@ object FormMatrix: TFormMatrix
   Color = 16053492
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -32,6 +33,7 @@ object FormMatrix: TFormMatrix
       Caption = 'Z.MQTT '#21327#35758#20114#36890#30697#38453#21488
       Font.Color = 2105376
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -42,6 +44,7 @@ object FormMatrix: TFormMatrix
       Caption = #21516#19968' Broker '#19978#65292'3.1 / 3.1.1 / 5.0 '#20004#20004#20114#21457#65306#27599#26684#26159#19968#36718#30495#36830#25509' + '#35746#38405' + '#21457#24067' + '#25910#21253#12290
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -55,6 +58,7 @@ object FormMatrix: TFormMatrix
       Caption = #40664#35748#21327#35758
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -68,6 +72,7 @@ object FormMatrix: TFormMatrix
       Style = csDropDownList
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -102,6 +107,7 @@ object FormMatrix: TFormMatrix
         Caption = #36890#36807#26684
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -112,6 +118,7 @@ object FormMatrix: TFormMatrix
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -131,6 +138,7 @@ object FormMatrix: TFormMatrix
         Caption = #22833#36133#26684
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -141,6 +149,7 @@ object FormMatrix: TFormMatrix
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -160,6 +169,7 @@ object FormMatrix: TFormMatrix
         Caption = #26368#24930#19968#26684
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -170,6 +180,7 @@ object FormMatrix: TFormMatrix
         Caption = '0 ms'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -189,6 +200,7 @@ object FormMatrix: TFormMatrix
         Caption = #26381#21153#31471#36830#25509
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -199,6 +211,7 @@ object FormMatrix: TFormMatrix
         Caption = '0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -218,6 +231,7 @@ object FormMatrix: TFormMatrix
         Caption = #25253#25991' '#20837' / '#20986
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -228,6 +242,7 @@ object FormMatrix: TFormMatrix
         Caption = '0 / 0'
         Font.Color = clWindowText
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -251,6 +266,7 @@ object FormMatrix: TFormMatrix
       Caption = #20840#37096#36305#19968#36941
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -265,6 +281,7 @@ object FormMatrix: TFormMatrix
       Caption = #28165#31354#30697#38453
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -279,6 +296,7 @@ object FormMatrix: TFormMatrix
       Caption = #21551#21160#26381#21153#22120
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -294,6 +312,7 @@ object FormMatrix: TFormMatrix
       Enabled = False
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -315,6 +334,7 @@ object FormMatrix: TFormMatrix
       Caption = #26410#21551#21160
       Font.Color = 6316128
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -348,6 +368,7 @@ object FormMatrix: TFormMatrix
         Caption = #21333#26465#35797#21457
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -361,6 +382,7 @@ object FormMatrix: TFormMatrix
         Caption = #21457#24067#26041#29256#26412
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -374,6 +396,7 @@ object FormMatrix: TFormMatrix
         Caption = #35746#38405#26041#29256#26412
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -387,6 +410,7 @@ object FormMatrix: TFormMatrix
         Caption = #20027#39064
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -400,6 +424,7 @@ object FormMatrix: TFormMatrix
         Caption = #20869#23481
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -413,6 +438,7 @@ object FormMatrix: TFormMatrix
         Caption = 'QoS'
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -427,6 +453,7 @@ object FormMatrix: TFormMatrix
         Caption = #36825#19968#26465#20250#26032#36215#20004#20010#23458#25143#31471#65292#21457#23436#23601#26029#65292#32467#26524#20889#36827#21491#36793#26085#24535#12290
         Font.Color = 6316128
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -438,6 +465,7 @@ object FormMatrix: TFormMatrix
         Caption = #19977#20010#29256#26412#24046#22312#21738
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -451,6 +479,7 @@ object FormMatrix: TFormMatrix
         Style = csDropDownList
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -469,6 +498,7 @@ object FormMatrix: TFormMatrix
         Style = csDropDownList
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -486,6 +516,7 @@ object FormMatrix: TFormMatrix
         Anchors = [akLeft, akTop, akRight]
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -500,6 +531,7 @@ object FormMatrix: TFormMatrix
         Anchors = [akLeft, akTop, akRight]
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -515,6 +547,7 @@ object FormMatrix: TFormMatrix
         Style = csDropDownList
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -533,6 +566,7 @@ object FormMatrix: TFormMatrix
         Caption = #35797#21457#19968#26465
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -549,6 +583,7 @@ object FormMatrix: TFormMatrix
         Color = 16579836
         Font.Color = 4210752
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = []
         Lines.Strings = (
@@ -581,6 +616,7 @@ object FormMatrix: TFormMatrix
         Caption = #26085#24535
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -595,6 +631,7 @@ object FormMatrix: TFormMatrix
         Color = 16579836
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -628,6 +665,7 @@ object FormMatrix: TFormMatrix
         EllipsisPosition = epEndEllipsis
         Font.Color = clWindowText
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False

@@ -21,6 +21,7 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1101_MqttBrokerDemoForm in '_1101_MqttBrokerDemoForm.pas' {FormBroker};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
@@ -28,6 +29,8 @@ var
 begin
   TraceInit(ParamStr(1));
   Trace('app: initialize');
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1101 embedded broker';
   // Lives for the whole session on purpose: Application keeps the pointer.

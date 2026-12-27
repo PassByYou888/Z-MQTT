@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1119_TankDemoForm in '_1119_TankDemoForm.pas' {TFormTank};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1119 - Tank Farm Leak Watch';
   Application.OnException := @Notifier.HandleException;

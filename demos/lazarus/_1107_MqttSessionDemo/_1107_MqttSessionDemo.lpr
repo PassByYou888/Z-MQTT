@@ -17,6 +17,7 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1107_MqttSessionDemoForm in '_1107_MqttSessionDemoForm.pas' {FormSession};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
@@ -24,6 +25,8 @@ var
 begin
   TraceInit(ParamStr(1));
   Trace('app: initialize');
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1107 session bench';
   Notifier := TAppExceptionSink.Create;

@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1116_PumpDemoForm in '_1116_PumpDemoForm.pas' {TFormPump};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1116 - Infusion Pump Ward';
   Application.OnException := @Notifier.HandleException;

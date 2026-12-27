@@ -10,12 +10,15 @@ uses
   Interfaces, Forms, SysUtils,
   _1100_Common,
   _1113_ElevatorDemoForm in '_1113_ElevatorDemoForm.pas' {FormElevator};
+{$R *.res}
 
 var
   Notifier: TAppExceptionSink;
 
 begin
   TraceInit(ParamStr(1));
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MQTT 1113 - Elevator Remote Monitoring';
   Application.OnException := @Notifier.HandleException;
